@@ -24,13 +24,17 @@ import static org.junit.Assert.assertEquals;
  *
  * @author Taras Shpek
  */
+@SuppressWarnings("PMD.UseAssertTrueInsteadOfAssertEquals")
 @AllArgsConstructor
 public class BooleanCheck extends AbstractCheck {
     
     private boolean actual;
-
-    public void is(boolean expected) {
-        assertEquals(expected, actual);
+    
+    public void isTrue() {
+        assertEquals(true, actual);
     }
     
+    public void isFalse() {
+        assertEquals(false, actual);
+    }
 }
