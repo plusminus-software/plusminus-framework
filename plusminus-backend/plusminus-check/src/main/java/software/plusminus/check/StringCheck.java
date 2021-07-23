@@ -16,6 +16,7 @@
 package software.plusminus.check;
 
 import lombok.AllArgsConstructor;
+import software.plusminus.check.util.JsonUtils;
 import software.plusminus.util.ResourceUtils;
 
 import static org.junit.Assert.assertEquals;
@@ -31,13 +32,31 @@ public class StringCheck extends AbstractCheck {
     private String actual;
     
     public void is(String expected) {
+        if (expected == null) {
+            throw new AssertionError("expected should not be null");
+        }
         if (actual.equals(expected)) {
             return;
         }
-        if (expected != null && ResourceUtils.isResource(expected)) {
+        if (ResourceUtils.isResource(expected)) {
             expected = ResourceUtils.toString(expected);
         }
-        assertEquals(expected, actual);
+        
+        if (JsonUtils.isJson(expected)) {
+            checkJson(expected);
+        } else {
+            assertEquals(expected, actual);
+        }
     }
     
+    public JsonCheck isJson() {
+        if (!JsonUtils.isJson(actual)) {
+            throw new AssertionError("expected should be json");
+        }
+        return new JsonCheck(actual);
+    }
+    
+    private void checkJson(String json) {
+        assertEquals(JsonUtils.pretty(json), JsonUtils.pretty(actual));
+    }
 }
