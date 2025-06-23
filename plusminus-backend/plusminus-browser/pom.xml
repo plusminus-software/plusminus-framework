@@ -4,6 +4,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <parent>
+        <groupId>software.plusminus</groupId>
+        <artifactId>plusminus-parent-public</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath/>
+    </parent>
+
     <groupId>software.plusminus</groupId>
     <artifactId>plusminus-selenium</artifactId>
     <version>1.0-SNAPSHOT</version>
@@ -36,13 +43,8 @@
         <connection>scm:git:git://github.com/plusminus-software/plusminus-selenium.git</connection>
         <developerConnection>scm:git:ssh://github.com:plusminus-software/plusminus-selenium.git</developerConnection>
         <url>https://github.com/plusminus-software/plusminus-selenium/tree/main</url>
+        <tag>HEAD</tag>
     </scm>
-    
-    <parent>
-        <groupId>software.plusminus</groupId>
-        <artifactId>plusminus-opensource</artifactId>
-        <version>1.0-SNAPSHOT</version>
-    </parent>
 
     <dependencies>
         <dependency>
