@@ -1,7 +1,8 @@
 package software.plusminus.context.http;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.SpyBean;
@@ -9,15 +10,18 @@ import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.method.HandlerMethod;
 import software.plusminus.context.WritableContext;
-import software.plusminus.context.http.fixtures.TestListener;
+import software.plusminus.context.http.fixtures.TestScopeListener;
+import software.plusminus.scope.events.ScopeCompletedEvent;
+import software.plusminus.scope.events.ScopeFailedEvent;
+import software.plusminus.scope.events.ScopeFinalizedEvent;
+import software.plusminus.scope.events.ScopeStartedEvent;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static software.plusminus.check.Checks.check;
 
@@ -32,17 +36,13 @@ class HttpFilterTest {
     @SpyBean
     private WritableContext<HttpServletResponse> responseContext;
     @SpyBean
-    private WritableContext<HandlerMethod> handlerMethodContext;
+    private TestScopeListener listener;
 
-    @Autowired
-    private TestListener listener;
     @Autowired
     private TestRestTemplate restTemplate;
 
-    @AfterEach
-    void afterEach() {
-        listener.calls.clear();
-    }
+    @Captor
+    private ArgumentCaptor<ScopeFailedEvent<?>> failedEventCaptor;
 
     @Test
     void writableContext() {
@@ -50,10 +50,9 @@ class HttpFilterTest {
 
         String response = restTemplate.getForObject(url, String.class);
 
-        assertThat(response).isEqualTo("ok");
+        check(response).is("ok");
         verify(requestContext).set(any(HttpServletRequest.class));
         verify(responseContext).set(any(HttpServletResponse.class));
-        verify(handlerMethodContext).set(any(HandlerMethod.class));
     }
 
     @Test
@@ -62,8 +61,11 @@ class HttpFilterTest {
 
         String response = restTemplate.getForObject(url, String.class);
 
-        assertThat(response).isEqualTo("ok");
-        check(listener.calls).is("started", "completed", "finalized");
+        check(response).is("ok");
+        verify(listener).started(any(ScopeStartedEvent.class));
+        verify(listener).completed(any(ScopeCompletedEvent.class));
+        verify(listener, never()).failed(any());
+        verify(listener).finalized(any(ScopeFinalizedEvent.class));
     }
 
     @Test
@@ -72,7 +74,15 @@ class HttpFilterTest {
 
         ResponseEntity<?> response = restTemplate.getForEntity(url, Object.class);
 
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
-        check(listener.calls).is("started", "failed", "finalized");
+        check(response.getStatusCode()).is(HttpStatus.INTERNAL_SERVER_ERROR);
+        verify(listener).started(any(ScopeStartedEvent.class));
+        verify(listener, never()).completed(any());
+        verify(listener).failed(failedEventCaptor.capture());
+        verify(listener, never()).failedWithSpecificException(any(ScopeFailedEvent.class));
+        verify(listener).finalized(any(ScopeFinalizedEvent.class));
+        Exception exception = failedEventCaptor.getValue().getException();
+        Class exceptionType = exception.getClass();
+        check(exceptionType).isEqual(IllegalStateException.class);
+        check(exception.getMessage()).is("Test exception");
     }
 }
