@@ -15,7 +15,7 @@
  */
 package software.plusminus.selenium.model;
 
-public enum WebTestMode {
+public enum SeleniumMode {
 
     DESKTOP,
     MOBILE

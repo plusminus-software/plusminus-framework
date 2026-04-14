@@ -33,9 +33,9 @@ import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import software.plusminus.selenium.exception.SeleniumException;
 import software.plusminus.selenium.model.Range;
+import software.plusminus.selenium.model.SeleniumMode;
+import software.plusminus.selenium.model.SeleniumOptions;
 import software.plusminus.selenium.model.Visibility;
-import software.plusminus.selenium.model.WebTestMode;
-import software.plusminus.selenium.model.WebTestOptions;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -47,10 +47,10 @@ public class Selenium {
             + "(%s displayed and %s hidden)";
     
     private WebDriver driver;
-    private WebTestOptions options;
+    private SeleniumOptions options;
 
     @SuppressWarnings("HiddenField")
-    public void openBrowser(WebTestOptions options) {
+    public void openBrowser(SeleniumOptions options) {
         if (!options.allowMultipleBrowsersOpened() && isBrowserOpened()) {
             return;
         }
@@ -83,7 +83,7 @@ public class Selenium {
     }
 
     @SuppressWarnings("HiddenField")
-    public void loadPage(WebTestOptions options, String pathOrUrl) {
+    public void loadPage(SeleniumOptions options, String pathOrUrl) {
         this.options = options;
         String url = buildUrl(pathOrUrl); 
         if (driver.getCurrentUrl().equals(url) && !options.reloadPageOnEachTest()) {
@@ -95,9 +95,9 @@ public class Selenium {
         if (options.hideBrowser()) {
             hideBrowser();
         }
-        if (options.mode() == WebTestMode.DESKTOP) {
+        if (options.mode() == SeleniumMode.DESKTOP) {
             desktopWindow();
-        } else if (options.mode() == WebTestMode.MOBILE) {
+        } else if (options.mode() == SeleniumMode.MOBILE) {
             mobileWindow();
         }
         checkErrorsInLogs();

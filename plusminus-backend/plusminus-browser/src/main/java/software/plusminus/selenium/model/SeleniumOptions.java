@@ -25,7 +25,7 @@ import java.util.function.Predicate;
 @Getter
 @Setter
 @Accessors(fluent = true)
-public class WebTestOptions {
+public class SeleniumOptions {
 
     private int timeoutInSeconds = 5;
     private boolean reloadPageOnEachTest = true;
@@ -34,7 +34,7 @@ public class WebTestOptions {
     private Runnable beforePageLoads = () -> { };
     private Runnable afterPageLoads = () -> { };
     private Predicate<LogEntry> logsFilter = entry -> true;
-    private WebTestMode mode;
+    private SeleniumMode mode;
     private String protocol = "http";
     private String host = "localhost";
     private int port;
