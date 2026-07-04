@@ -21,6 +21,8 @@ public interface Browser {
 
     void dragAndDrop(Element from, Element to);
 
+    BrowserCookies cookies();
+
     static Browser create() {
         return create(new BrowserSettings());
     }

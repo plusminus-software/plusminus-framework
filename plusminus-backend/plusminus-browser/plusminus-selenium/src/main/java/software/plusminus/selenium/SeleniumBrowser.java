@@ -12,6 +12,7 @@ import org.openqa.selenium.logging.LogEntries;
 import org.openqa.selenium.logging.LogEntry;
 import org.openqa.selenium.logging.LogType;
 import software.plusminus.browser.Browser;
+import software.plusminus.browser.BrowserCookies;
 import software.plusminus.browser.BrowserSettings;
 import software.plusminus.browser.Element;
 import software.plusminus.browser.Page;
@@ -96,6 +97,11 @@ public class SeleniumBrowser implements Browser {
         Actions actions = new Actions(driver());
         actions.dragAndDrop(toSeleniumElement(from).webElement(), toSeleniumElement(to).webElement())
                 .build().perform();
+    }
+
+    @Override
+    public BrowserCookies cookies() {
+        return new SeleniumBrowserCookies(this);
     }
 
     public WebDriver driver() {
