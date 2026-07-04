@@ -72,6 +72,11 @@ public class SeleniumBrowser implements Browser {
     }
 
     @Override
+    public Page currentPage() {
+        return new SeleniumPage(this, driver().getCurrentUrl());
+    }
+
+    @Override
     public String url() {
         return driver().getCurrentUrl();
     }

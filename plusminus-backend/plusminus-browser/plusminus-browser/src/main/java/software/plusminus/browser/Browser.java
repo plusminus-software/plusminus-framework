@@ -13,6 +13,8 @@ public interface Browser {
 
     Page refresh();
 
+    Page currentPage();
+
     String url();
 
     void hideWindow();
