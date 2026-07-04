@@ -11,6 +11,10 @@ public interface Browser {
 
     Page go(String url);
 
+    Page refresh();
+
+    String url();
+
     void hideWindow();
 
     void desktopWindow();

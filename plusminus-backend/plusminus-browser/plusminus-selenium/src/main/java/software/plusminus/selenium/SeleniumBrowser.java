@@ -62,6 +62,21 @@ public class SeleniumBrowser implements Browser {
     }
 
     @Override
+    public Page refresh() {
+        WebDriver driver = driver();
+        settings.beforePageLoads().run();
+        driver.navigate().refresh();
+        settings.afterPageLoads().run();
+        checkErrorsInLogs();
+        return new SeleniumPage(this, driver.getCurrentUrl());
+    }
+
+    @Override
+    public String url() {
+        return driver().getCurrentUrl();
+    }
+
+    @Override
     public void hideWindow() {
         driver().manage().window().setPosition(new Point(-2000, 0));
     }
