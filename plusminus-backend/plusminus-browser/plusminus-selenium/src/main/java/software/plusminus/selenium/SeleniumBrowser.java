@@ -1,12 +1,9 @@
 package software.plusminus.selenium;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
 import lombok.AllArgsConstructor;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.Point;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.logging.LogEntries;
 import org.openqa.selenium.logging.LogEntry;
@@ -25,8 +22,6 @@ import java.util.stream.Collectors;
 @AllArgsConstructor
 public class SeleniumBrowser implements Browser {
 
-    private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
-
     private BrowserSettings settings;
 
     @Override
@@ -36,8 +31,7 @@ public class SeleniumBrowser implements Browser {
 
     @Override
     public void close() {
-        driver().quit();
-        DRIVER.remove();
+        WebDriverContext.close();
     }
 
     @Override
@@ -125,30 +119,11 @@ public class SeleniumBrowser implements Browser {
     }
 
     public WebDriver driver() {
-        WebDriver driver = DRIVER.get();
-        if (driver == null) {
-            driver = createDriver();
-            DRIVER.set(driver);
-        }
-        return driver;
+        return WebDriverContext.provide(settings);
     }
 
     public BrowserSettings settings() {
         return settings;
-    }
-
-    private WebDriver createDriver() {
-        try {
-            WebDriverManager.chromedriver().setup();
-        } catch (Exception e) {
-            WebDriverManager.chromedriver().clearDriverCache().setup();
-        }
-        ChromeOptions chromeOptions = new ChromeOptions();
-        if (settings.headless()) {
-            chromeOptions.addArguments("--headless", "--disable-gpu", "--window-size=1920,1200",
-                    "--ignore-certificate-errors", "--silent");
-        }
-        return new ChromeDriver(chromeOptions);
     }
 
     private String buildUrl(String url) {
