@@ -12,6 +12,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
@@ -91,5 +92,43 @@ class SeleniumBrowserIntegrationTest {
         browser.open();
         assertNotNull(browser.url());
         browser.close();
+    }
+
+    @Test
+    void absoluteUrl() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080));
+        Page page = browser.go("http://localhost:8080/index.html");
+        assertEquals("Test page", page.find("html").one().text());
+    }
+
+    @Test
+    void noReloadWhenUrlUnchanged() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080).forcePageReload(false));
+        browser.go("/index.html");
+        browser.go("/index.html");
+        Page page = browser.go("/elements.html");
+        assertNotNull(page.find("#source").one());
+    }
+
+    @Test
+    void errorsInLogsAreDetected() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080));
+        assertThrows(AssertionError.class, () -> browser.go("/console-error.html"));
+    }
+
+    @Test
+    void stalePageIsRejected() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080));
+        Page page = browser.go("/index.html");
+        browser.go("/elements.html");
+        assertThrows(AssertionError.class, () -> page.find("html").one());
+    }
+
+    @Test
+    void elementCountMismatchBuildsMessage() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080).timeoutInSeconds(1));
+        Page page = browser.go("/index.html");
+        assertThrows(RuntimeException.class, () -> page.find("nosuchtag").atLeastOne());
+        assertThrows(RuntimeException.class, () -> page.find("nosuchtag").includeHidden().many(2));
     }
 }
