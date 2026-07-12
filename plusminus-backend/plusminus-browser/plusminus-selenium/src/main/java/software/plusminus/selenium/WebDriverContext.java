@@ -14,6 +14,7 @@ import java.util.concurrent.ConcurrentHashMap;
 final class WebDriverContext {
 
     private static final ThreadLocal<WebDriver> CURRENT_DRIVER = new ThreadLocal<>();
+    private static final ThreadLocal<Boolean> CURRENT_HEADLESS = new ThreadLocal<>();
     private static final Set<WebDriver> ALL_DRIVERS = ConcurrentHashMap.newKeySet();
 
     static {
@@ -25,10 +26,15 @@ final class WebDriverContext {
 
     static WebDriver provide(BrowserSettings settings) {
         WebDriver driver = CURRENT_DRIVER.get();
+        if (driver != null && CURRENT_HEADLESS.get() != settings.headless()) {
+            close();
+            driver = null;
+        }
         if (driver == null) {
             driver = createDriver(settings);
             ALL_DRIVERS.add(driver);
             CURRENT_DRIVER.set(driver);
+            CURRENT_HEADLESS.set(settings.headless());
         }
         return driver;
     }
@@ -39,6 +45,7 @@ final class WebDriverContext {
             driver.quit();
             ALL_DRIVERS.remove(driver);
             CURRENT_DRIVER.remove();
+            CURRENT_HEADLESS.remove();
         }
     }
 
