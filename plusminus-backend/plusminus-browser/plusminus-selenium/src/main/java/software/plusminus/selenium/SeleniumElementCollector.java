@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.SearchContext;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -73,8 +74,17 @@ public class SeleniumElementCollector implements ElementCollector {
     private List<Element> findElements() {
         return searchContext.findElements(by).stream()
                 .map(webElement -> new SeleniumElement(browser, webElement))
-                .filter(visibility::check)
+                .filter(this::checkVisibility)
                 .collect(Collectors.toList());
+    }
+
+    private boolean checkVisibility(Element element) {
+        try {
+            return visibility.check(element);
+        } catch (StaleElementReferenceException e) {
+            // The element was removed from the DOM between findElements and the visibility check
+            return false;
+        }
     }
 
     private boolean checkSize(int size, int min, int max) {
