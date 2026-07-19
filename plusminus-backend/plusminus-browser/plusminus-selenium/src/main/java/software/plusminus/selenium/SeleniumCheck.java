@@ -41,6 +41,6 @@ public class SeleniumCheck {
         if (min == max) {
             return "for " + min;
         }
-        return "from" + min + " to " + max;
+        return "from " + min + " to " + max;
     }
 }

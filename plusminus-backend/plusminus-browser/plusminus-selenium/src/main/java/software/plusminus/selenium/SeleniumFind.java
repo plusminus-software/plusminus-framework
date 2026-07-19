@@ -20,7 +20,23 @@ public class SeleniumFind implements Find {
 
     @Override
     public ElementCollector byText(String htmlTag, String text) {
-        By by = By.xpath(".//" + htmlTag + "[normalize-space() = '" + text + "']");
+        By by = By.xpath(".//" + htmlTag + "[normalize-space() = " + toXpathLiteral(text) + "]");
         return new SeleniumElementCollector(browser, searchContext, by);
+    }
+
+    private String toXpathLiteral(String value) {
+        if (!value.contains("'")) {
+            return "'" + value + "'";
+        }
+        StringBuilder literal = new StringBuilder("concat(");
+        String[] parts = value.split("'", -1);
+        for (int i = 0; i < parts.length; i++) {
+            if (i > 0) {
+                literal.append(", \"'\", ");
+            }
+            literal.append('\'').append(parts[i]).append('\'');
+        }
+        literal.append(')');
+        return literal.toString();
     }
 }
