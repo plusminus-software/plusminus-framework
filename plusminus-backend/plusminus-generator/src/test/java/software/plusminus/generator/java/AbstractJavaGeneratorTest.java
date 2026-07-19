@@ -27,7 +27,7 @@ public class AbstractJavaGeneratorTest {
         Path path = generator.targetPath(TestModel.class, javaClass);
         
         String expectedPath = "src/main/java/software/plusminus/test/TestGenerated.java"
-                .replace('/', File.separatorChar); 
+                .replace('/', File.separatorChar);
         check(path).is(expectedPath);
     }
 

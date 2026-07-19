@@ -3,8 +3,8 @@ package software.plusminus.generator.typescript;
 import com.google.common.base.CaseFormat;
 import com.google.common.collect.ImmutableMap;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import lombok.AllArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import software.plusminus.generator.TemplateGenerator;
 import software.plusminus.generator.exception.GeneratorException;
@@ -17,7 +17,10 @@ import java.lang.reflect.WildcardType;
 import java.math.BigDecimal;
 import java.net.URL;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.Date;
@@ -30,7 +33,9 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
+@SuppressWarnings("PMD.CouplingBetweenObjects")
 @Component
+@AllArgsConstructor
 public class TypescriptGenerator extends TemplateGenerator<TypescriptClass> {
 
     @SuppressWarnings("squid:S1192")
@@ -50,8 +55,13 @@ public class TypescriptGenerator extends TemplateGenerator<TypescriptClass> {
             .put(long.class.getName(), "number")
             .put(Float.class.getName(), "number")
             .put(float.class.getName(), "number")
+            .put(Double.class.getName(), "number")
+            .put(double.class.getName(), "number")
             .put(Date.class.getName(), "Date")
             .put(LocalDate.class.getName(), "string")
+            .put(LocalDateTime.class.getName(), "string")
+            .put(LocalTime.class.getName(), "string")
+            .put(Instant.class.getName(), "string")
             .put(ZonedDateTime.class.getName(), "Date")
             .put(UUID.class.getName(), "string")
             .put(BigDecimal.class.getName(), "number")
@@ -60,7 +70,6 @@ public class TypescriptGenerator extends TemplateGenerator<TypescriptClass> {
 
     private static final List<String> IGNORE_FIELDS = Collections.singletonList("$jacocoData");
 
-    @Autowired
     private AngularTypescriptPathResolver pathResolver;
 
     @Override
@@ -174,7 +183,7 @@ public class TypescriptGenerator extends TemplateGenerator<TypescriptClass> {
     private List<String> generateFields(Class<?> sourceClass, Set<Class<?>> imports) {
         if (sourceClass.isEnum()) {
             return Stream.of(sourceClass.getEnumConstants())
-                    .map(enumConstant -> String.format("%s = \'%s\',", enumConstant, enumConstant))
+                    .map(enumConstant -> String.format("%s = '%s',", enumConstant, enumConstant))
                     .collect(Collectors.toList());
         }
         return Stream.of(sourceClass.getDeclaredFields())

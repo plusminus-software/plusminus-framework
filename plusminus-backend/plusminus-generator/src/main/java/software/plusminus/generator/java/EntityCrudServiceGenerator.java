@@ -18,7 +18,7 @@ public class EntityCrudServiceGenerator extends JavaClassGenerator {
         c.setImports(Arrays.asList(
                 "software.plusminus.data.service.crud.EntityCrudService",
                 sourceClass.getPackage().getName() + '.' + sourceClass.getSimpleName(),
-                "org.springframework.web.bind.annotation.Service"
+                "org.springframework.stereotype.Service"
         ));
         c.setAnnotations(Collections.singletonList("@Service"));
         c.setName(sourceClass.getSimpleName() + "Service");

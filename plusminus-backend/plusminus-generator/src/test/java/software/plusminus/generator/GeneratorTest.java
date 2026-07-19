@@ -15,7 +15,6 @@ import software.plusminus.generator.model.GeneratedFile;
 import software.plusminus.generator.model.GeneratorAction;
 import software.plusminus.generator.model.GeneratorTask;
 import software.plusminus.generator.service.GeneratorService;
-import software.plusminus.util.FileUtils;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -78,8 +77,8 @@ public abstract class GeneratorTest {
                     .is(getSpiedGenerator(testItem));
             check(task.getFile().getCode())
                     .is(testItem.expectedCode());
-            check(pathWithoutTemporaryFolder(task.getFile().getPath()))
-                    .is(testItem.expectedPath());
+            check(task.getFile().getPath())
+                    .endsWith(testItem.expectedPath());
             check(task.getAction())
                     .is(GeneratorAction.FILE_CREATED);
             check(task.getException())
@@ -101,9 +100,8 @@ public abstract class GeneratorTest {
         List<GeneratorTestItem> testItems = testItems();
         List<GeneratorTask> tasks = generate(testItems);
         for (int i = 0; i < tasks.size(); i++) {
-            String actualCode = FileUtils.readString(tasks.get(i).getFile().getPath());
-            String expectedCode = testItems.get(i).expectedCode();
-            check(actualCode).is(expectedCode);
+            check(tasks.get(i).getFile().getPath())
+                    .hasContent(testItems.get(i).expectedCode());
         }
     }
 
@@ -111,11 +109,8 @@ public abstract class GeneratorTest {
     public void checkFilePath() {
         List<GeneratorTestItem> testItems = testItems();
         generate(testItems);
-        List<Path> allPaths = allInTemporaryFolder();
-        for (int i = 0; i < testItems.size(); i++) {
-            Path expectedPath = testItems.get(i).expectedPath();
-            Path expectedPathInTemporaryFolder = pathInTemporaryFolder(expectedPath);
-            check(allPaths).contains(expectedPathInTemporaryFolder);
+        for (GeneratorTestItem testItem : testItems) {
+            check(pathInTemporaryFolder(testItem.expectedPath())).isFile();
         }
     }
 
@@ -162,10 +157,6 @@ public abstract class GeneratorTest {
 
     private Path pathInTemporaryFolder(Path canonicalPath) {
         return temporaryFolder.getRoot().toPath().resolve(canonicalPath);
-    }
-
-    private Path pathWithoutTemporaryFolder(Path fullPath) {
-        return temporaryFolder.getRoot().toPath().relativize(fullPath);
     }
 
     protected abstract List<GeneratorTestItem> testItems();
