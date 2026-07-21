@@ -1,13 +1,19 @@
 package software.plusminus.generator;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import software.plusminus.generator.model.GeneratedFile;
 import software.plusminus.generator.service.MustacheService;
 
 import java.nio.file.Path;
 
 public abstract class TemplateGenerator<T> implements Generator {
-    
+
     private MustacheService mustacheService;
+
+    @Autowired
+    void init(MustacheService mustacheService) {
+        this.mustacheService = mustacheService;
+    }
 
     @Override
     public GeneratedFile generate(Class<?> sourceClass) {

@@ -1,5 +1,6 @@
 package software.plusminus.generator.java;
 
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 import software.plusminus.generator.java.model.Interface;
 
@@ -7,6 +8,7 @@ import java.util.Arrays;
 import java.util.Collections;
 
 @Component
+@AllArgsConstructor
 public class CrudRepositoryGenerator extends JavaInterfaceGenerator {
 
     private JavaPackageResolver packager;

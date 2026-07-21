@@ -1,6 +1,7 @@
 package software.plusminus.generator.java;
 
 import com.google.common.base.CaseFormat;
+import lombok.AllArgsConstructor;
 import org.atteo.evo.inflector.English;
 import org.springframework.stereotype.Component;
 import software.plusminus.generator.java.model.Class;
@@ -8,6 +9,7 @@ import software.plusminus.generator.java.model.Class;
 import java.util.Arrays;
 
 @Component
+@AllArgsConstructor
 public class CrudControllerGenerator extends JavaClassGenerator {
     
     private JavaPackageResolver packager;
