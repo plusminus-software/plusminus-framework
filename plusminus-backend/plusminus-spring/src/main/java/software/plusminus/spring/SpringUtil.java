@@ -1,6 +1,7 @@
 package software.plusminus.spring;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
@@ -8,23 +9,34 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.core.ResolvableType;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import javax.annotation.Nullable;
 
+@Slf4j
 @SuppressWarnings("HideUtilityClassConstructor")
 @Component
 public class SpringUtil implements BeanPostProcessor {
 
-    private static ApplicationContext applicationContext;
+    private static volatile ApplicationContext applicationContext;
 
-    @SuppressWarnings({"java:S3010", "java:S1118"})
-    @SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
+    @SuppressWarnings("java:S1118")
     public SpringUtil(ApplicationContext applicationContext) {
-        SpringUtil.applicationContext = applicationContext;
+        register(applicationContext);
+    }
+
+    @SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
+    static synchronized void register(ApplicationContext context) {
+        Objects.requireNonNull(context, "ApplicationContext must not be null");
+        if (applicationContext != null && applicationContext != context) {
+            log.warn("SpringUtil.applicationContext is being replaced by a different context; "
+                    + "SpringUtil assumes a single application context per JVM.");
+        }
+        applicationContext = context;
     }
 
     public static ApplicationContext getApplicationContext() {
@@ -60,6 +72,7 @@ public class SpringUtil implements BeanPostProcessor {
         return resolvableType.getGeneric(0).resolve();
     }
 
+    @SuppressWarnings("unchecked")
     public static <T, B> Class<T> resolveGenericType(B bean, Class<? super B> beanType) {
         Class<?> genericType = getGenericType(bean, beanType);
         if (genericType != null) {
@@ -68,7 +81,8 @@ public class SpringUtil implements BeanPostProcessor {
 
         genericType = SpringUtil.findBeanGenericType(bean, beanType);
         if (genericType == null) {
-            throw new IllegalStateException("Cannot resolve generic type for '" + beanType + "' bean: ");
+            throw new IllegalStateException("Cannot resolve generic type for '" + beanType
+                    + "' bean: " + bean);
         }
 
         return (Class<T>) genericType;
@@ -80,7 +94,8 @@ public class SpringUtil implements BeanPostProcessor {
 
     private static <B> Class<?> findBeanGenericType(B bean, Class<? super B> beanType) {
         if (!SpringUtil.isRunningInSpring()) {
-            throw new IllegalStateException("Cannot resolve generic type for '" + beanType + "' object: ");
+            throw new IllegalStateException("Cannot resolve generic type for '" + beanType
+                    + "' object: " + bean);
         }
 
         ConfigurableListableBeanFactory beanFactory =
@@ -97,7 +112,8 @@ public class SpringUtil implements BeanPostProcessor {
         }
 
         if (beanName == null) {
-            throw new IllegalStateException("Cannot determine bean name for '" + beanType + "' bean: ");
+            throw new IllegalStateException("Cannot determine bean name for '" + beanType
+                    + "' bean: " + bean);
         }
 
         BeanDefinition bd = beanFactory.getMergedBeanDefinition(beanName);
