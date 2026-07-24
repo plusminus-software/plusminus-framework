@@ -9,6 +9,18 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 
+/**
+ * A sequence of {@link Step steps} that can be run and rolled back.
+ *
+ * <p>Threading contract: a {@code Job} is not safe for concurrent structural modification. The
+ * configuration methods ({@link #addStep}, {@link #removeStep}, {@link #replaceStep}) and the
+ * execution methods ({@link #run()}, {@link #rollback()}) are expected to be invoked from a single
+ * controlling thread; that is why {@link #steps} is a plain {@link ArrayList}. Other threads may,
+ * however, safely observe execution while a job runs: {@link #status} is {@code volatile}, and
+ * {@link #progress} is a {@link CopyOnWriteArrayList} so that the execution thread can append to it
+ * (via {@link #addProgress}) while {@link #start} / {@link #end} iterate over it without a
+ * {@link java.util.ConcurrentModificationException}.
+ */
 public class Job {
 
     private List<Step<?>> steps = new ArrayList<>();

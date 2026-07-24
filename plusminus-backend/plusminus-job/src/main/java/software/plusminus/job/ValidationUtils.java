@@ -12,6 +12,12 @@ import javax.validation.ValidatorFactory;
 @UtilityClass
 public class ValidationUtils {
 
+    /**
+     * Process-wide singleton {@link ValidatorFactory}. It is intentionally never closed: it lives
+     * for the lifetime of the JVM and backs the shared {@link #VALIDATOR}, so closing it would
+     * break every subsequent validation. This is the standard lifecycle for a stateless validator
+     * held by a utility class; there is no per-call resource to release.
+     */
     private static final ValidatorFactory VALIDATOR_FACTORY = Validation.byDefaultProvider()
             .configure()
             .messageInterpolator(new ParameterMessageInterpolator())
