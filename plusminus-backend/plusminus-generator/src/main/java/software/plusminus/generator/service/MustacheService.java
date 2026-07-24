@@ -2,28 +2,25 @@ package software.plusminus.generator.service;
 
 import com.samskivert.mustache.Mustache;
 import com.samskivert.mustache.Template;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import software.plusminus.generator.exception.GeneratorException;
 
 import java.io.IOException;
 import java.io.Reader;
 import java.io.UncheckedIOException;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class MustacheService {
 
-    @Autowired
-    private Mustache.TemplateLoader templateLoader;
+    private final Mustache.TemplateLoader templateLoader;
+    private final Mustache.Compiler compiler;
+    private final Map<String, Template> templates = new ConcurrentHashMap<>();
 
-    private Mustache.Compiler compiler;
-
-    private Map<String, Template> templates = new HashMap<>();
-
-    public MustacheService(Mustache.Compiler compiler) {
+    public MustacheService(Mustache.Compiler compiler, Mustache.TemplateLoader templateLoader) {
         this.compiler = compiler.escapeHTML(false);
+        this.templateLoader = templateLoader;
     }
 
     public <T> String render(String templateName, T context) {
@@ -32,15 +29,15 @@ public class MustacheService {
     }
 
     private Template getTemplate(String templateName) {
-        if (!templates.containsKey(templateName)) {
-            try (Reader reader = loadTemplate(templateName)) {
-                Template template = compiler.escapeHTML(false).compile(reader);
-                templates.put(templateName, template);
-            } catch (IOException e) {
-                throw new UncheckedIOException(e);
-            }
+        return templates.computeIfAbsent(templateName, this::compileTemplate);
+    }
+
+    private Template compileTemplate(String templateName) {
+        try (Reader reader = loadTemplate(templateName)) {
+            return compiler.compile(reader);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
-        return templates.get(templateName);
     }
 
     private Reader loadTemplate(String templateName) {

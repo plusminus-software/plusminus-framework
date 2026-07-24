@@ -5,6 +5,7 @@ import software.plusminus.generator.typescript.model.ClassToTypescriptChild;
 import software.plusminus.generator.typescript.model.EnumToTypescript;
 import software.plusminus.generator.typescript.model.TypescriptClass;
 
+import java.math.BigInteger;
 import java.net.URL;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -55,6 +56,20 @@ public class TypescriptGeneratorBranchTest {
         check(model.fields().isEmpty()).isFalse();
     }
 
+    @Test
+    public void handlesLowerBoundWildcardAndSkipsBogusJdkImports() {
+        TypescriptClass model = generator.generateModel(JdkTypes.class);
+
+        check(model.fields().contains("superList: number[];")).isTrue();
+        check(model.fields().contains("map: Map<string, string>;")).isTrue();
+        check(model.fields().contains("bigInteger: BigInteger;")).isTrue();
+        check(model.imports().stream()
+                .anyMatch(i -> i.contains("ClassToTypescriptChild"))).isTrue();
+        check(model.imports().stream()
+                .anyMatch(i -> i.contains("BigInteger") || i.contains("Map")
+                        || i.contains("Integer"))).isFalse();
+    }
+
     interface IfaceA {
     }
 
@@ -77,6 +92,14 @@ public class TypescriptGeneratorBranchTest {
         private LocalTime localTime;
         private Instant instant;
         private ZonedDateTime zonedDateTime;
+        private ClassToTypescriptChild child;
+    }
+
+    @SuppressWarnings("unused")
+    static class JdkTypes {
+        private List<? super Integer> superList;
+        private Map<String, String> map;
+        private BigInteger bigInteger;
         private ClassToTypescriptChild child;
     }
 }

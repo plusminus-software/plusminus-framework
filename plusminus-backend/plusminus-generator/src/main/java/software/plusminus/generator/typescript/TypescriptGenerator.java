@@ -7,7 +7,6 @@ import lombok.AllArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 import software.plusminus.generator.TemplateGenerator;
-import software.plusminus.generator.exception.GeneratorException;
 import software.plusminus.generator.typescript.model.TypescriptClass;
 
 import java.lang.reflect.Modifier;
@@ -226,20 +225,13 @@ public class TypescriptGenerator extends TemplateGenerator<TypescriptClass> {
 
     private void addImportsOfParameterizedType(ParameterizedType parameterizedType, StringBuilder result,
                                                Set<Class<?>> imports) {
-        String typeName = parameterizedType.getRawType().getTypeName();
-        if (JAVA_TYPE_TO_TYPESCRIPT_TYPE.containsKey(typeName)) {
-            String newResult = result.toString().replace(
-                    typeName, JAVA_TYPE_TO_TYPESCRIPT_TYPE.get(typeName));
-            result.replace(0, result.length(), newResult);
-        } else if (typeName.contains(".")) {
-            try {
-                Class<?> rawClass = Class.forName(typeName);
-                imports.add(rawClass);
-                String newResult = result.toString().replace(
-                        rawClass.getName(), rawClass.getSimpleName());
-                result.replace(0, result.length(), newResult);
-            } catch (ClassNotFoundException e) {
-                throw new GeneratorException(e);
+        Type rawType = parameterizedType.getRawType();
+        if (rawType instanceof Class) {
+            addImportsOfClass((Class) rawType, result, imports);
+        } else {
+            String typeName = rawType.getTypeName();
+            if (JAVA_TYPE_TO_TYPESCRIPT_TYPE.containsKey(typeName)) {
+                replaceInResult(result, typeName, JAVA_TYPE_TO_TYPESCRIPT_TYPE.get(typeName));
             }
         }
         for (Type subType : parameterizedType.getActualTypeArguments()) {
@@ -249,26 +241,39 @@ public class TypescriptGenerator extends TemplateGenerator<TypescriptClass> {
 
     private void addImportsOfClass(Class c, StringBuilder result,
                                    Set<Class<?>> imports) {
-        if (!JAVA_TYPE_TO_TYPESCRIPT_TYPE.containsKey(c.getName())) {
-            imports.add(c);
-            String newResult = result.toString().replace(
-                    c.getName(), c.getSimpleName());
-            result.replace(0, result.length(), newResult);
+        if (JAVA_TYPE_TO_TYPESCRIPT_TYPE.containsKey(c.getName())) {
+            replaceInResult(result, c.getName(), JAVA_TYPE_TO_TYPESCRIPT_TYPE.get(c.getName()));
+        } else if (isJavaType(c)) {
+            replaceInResult(result, c.getName(), c.getSimpleName());
         } else {
-            String newResult = result.toString().replace(
-                    c.getName(), JAVA_TYPE_TO_TYPESCRIPT_TYPE.get(c.getName()));
-            result.replace(0, result.length(), newResult);
+            imports.add(c);
+            replaceInResult(result, c.getName(), c.getSimpleName());
         }
     }
 
     private void addImportsOfWildcardType(WildcardType wildcardType, StringBuilder result,
                                           Set<Class<?>> imports) {
-        if (wildcardType.getUpperBounds().length > 0) {
-            Type bound = wildcardType.getUpperBounds()[0];
-            result.replace(0, result.length(), bound.getTypeName());
-            addImports(bound, result, imports);
+        Type bound;
+        if (wildcardType.getLowerBounds().length > 0) {
+            bound = wildcardType.getLowerBounds()[0];
+        } else {
+            bound = wildcardType.getUpperBounds()[0];
         }
-        // TODO lower bounds
+        replaceInResult(result, wildcardType.getTypeName(), bound.getTypeName());
+        addImports(bound, result, imports);
+    }
+
+    private static boolean isJavaType(Class<?> c) {
+        if (c.isArray() || c.isPrimitive()) {
+            return true;
+        }
+        String name = c.getName();
+        return name.startsWith("java.") || name.startsWith("javax.");
+    }
+
+    private static void replaceInResult(StringBuilder result, String target, String replacement) {
+        String newResult = result.toString().replace(target, replacement);
+        result.replace(0, result.length(), newResult);
     }
     
     private Path getTargetPath(Class<?> sourceClass, String className) {

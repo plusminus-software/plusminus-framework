@@ -7,7 +7,7 @@ import {{.}};
 {{#annotations}}
 {{.}}
 {{/annotations}}
-public interface {{name}}{{#interfaces}} {{#-first}}extends{{/-first}} {{.}}{{^-first}},{{/-first}}{{/interfaces}} {
+public interface {{name}}{{#interfaces}}{{#-first}} extends {{/-first}}{{^-first}}, {{/-first}}{{.}}{{/interfaces}} {
 {{#methods}}
 {{>java/method}}
 

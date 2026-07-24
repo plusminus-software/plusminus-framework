@@ -101,6 +101,10 @@ public class GeneratorService {
     }
 
     private void process(GeneratorTask task) {
+        if (task.getFile() == null) {
+            throw new GeneratorException("Generator " + task.getGenerator().getClass().getName()
+                    + " produced no file for source class " + task.getSourceClass().getName());
+        }
         Path targetPath = task.getFile().getPath();
         String generatedCode = task.getFile().getCode();
         try {
