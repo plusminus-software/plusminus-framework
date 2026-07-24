@@ -230,8 +230,9 @@ public class TypescriptGenerator extends TemplateGenerator<TypescriptClass> {
             addImportsOfClass((Class) rawType, result, imports);
         } else {
             String typeName = rawType.getTypeName();
-            if (JAVA_TYPE_TO_TYPESCRIPT_TYPE.containsKey(typeName)) {
-                replaceInResult(result, typeName, JAVA_TYPE_TO_TYPESCRIPT_TYPE.get(typeName));
+            String typescriptType = JAVA_TYPE_TO_TYPESCRIPT_TYPE.get(typeName);
+            if (typescriptType != null) {
+                replaceInResult(result, typeName, typescriptType);
             }
         }
         for (Type subType : parameterizedType.getActualTypeArguments()) {
@@ -241,8 +242,9 @@ public class TypescriptGenerator extends TemplateGenerator<TypescriptClass> {
 
     private void addImportsOfClass(Class c, StringBuilder result,
                                    Set<Class<?>> imports) {
-        if (JAVA_TYPE_TO_TYPESCRIPT_TYPE.containsKey(c.getName())) {
-            replaceInResult(result, c.getName(), JAVA_TYPE_TO_TYPESCRIPT_TYPE.get(c.getName()));
+        String typescriptType = JAVA_TYPE_TO_TYPESCRIPT_TYPE.get(c.getName());
+        if (typescriptType != null) {
+            replaceInResult(result, c.getName(), typescriptType);
         } else if (isJavaType(c)) {
             replaceInResult(result, c.getName(), c.getSimpleName());
         } else {
