@@ -42,8 +42,8 @@ public class SeleniumBrowser implements Browser {
             settings.beforePageLoads().run();
             driver.get(url);
             settings.afterPageLoads().run();
-            checkErrorsInLogs();
         }
+        checkErrorsInLogs();
         if (settings.hideWindow()) {
             hideWindow();
         }

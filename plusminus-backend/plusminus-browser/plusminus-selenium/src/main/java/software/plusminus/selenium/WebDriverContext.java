@@ -42,10 +42,13 @@ final class WebDriverContext {
     static void close() {
         WebDriver driver = CURRENT_DRIVER.get();
         if (driver != null) {
-            driver.quit();
-            ALL_DRIVERS.remove(driver);
-            CURRENT_DRIVER.remove();
-            CURRENT_HEADLESS.remove();
+            try {
+                driver.quit();
+            } finally {
+                ALL_DRIVERS.remove(driver);
+                CURRENT_DRIVER.remove();
+                CURRENT_HEADLESS.remove();
+            }
         }
     }
 

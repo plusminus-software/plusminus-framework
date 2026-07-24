@@ -38,8 +38,11 @@ browser.cookies().add("token", "abc123");
 Other niceties include `findWithLabel(..)` for form fields next to a `<label>`,
 `includeHidden()` / `onlyHidden()` visibility filters, window helpers
 (`mobileWindow()`, `desktopWindow()`, `hideWindow()`), `moveToElement(..)`,
-`dragAndDrop(..)`, and automatic failure when the browser console contains errors
-(filterable via `BrowserSettings.logsFilter(..)`).
+`dragAndDrop(..)`, and automatic failure whenever the browser console has any
+entries. Note the default `logsFilter` is `entry -> true`, so `go(..)` / `refresh(..)`
+fail on **any** console message — not only `SEVERE`/error entries but also `WARNING`
+and informational ones. Narrow it via `BrowserSettings.logsFilter(..)` (for example, to
+keep only `SEVERE` messages) if less strict behavior is desired.
 
 ## Getting started
 
