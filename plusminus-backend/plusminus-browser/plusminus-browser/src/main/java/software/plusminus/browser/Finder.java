@@ -12,8 +12,11 @@ public interface Finder {
         return find().byText(htmlTag, text);
     }
 
-    default Find findWithLabel(String label) {
-        Element labelElement = find().byText("label", label).one();
-        return labelElement.parent().find();
+    default Element get(String cssSelector) {
+        return find(cssSelector).one();
+    }
+
+    default Element get(String htmlTag, String text) {
+        return find(htmlTag, text).one();
     }
 }

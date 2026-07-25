@@ -125,6 +125,13 @@ class SeleniumBrowserIntegrationTest {
     }
 
     @Test
+    void findsElementByText() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080));
+        Page page = browser.go("/form.html");
+        assertEquals("Sign in", page.get("button", "Sign in").text());
+    }
+
+    @Test
     void elementCountMismatchBuildsMessage() {
         Browser browser = Browser.create(BrowserSettings.build().port(8080).timeoutInSeconds(1));
         Page page = browser.go("/index.html");

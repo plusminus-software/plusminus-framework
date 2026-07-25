@@ -6,4 +6,6 @@ public interface Find {
 
     ElementCollector byText(String htmlTag, String text);
 
+    ElementCollector byLabel(String label);
+
 }

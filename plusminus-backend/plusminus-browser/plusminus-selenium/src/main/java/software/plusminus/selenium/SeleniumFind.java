@@ -9,6 +9,8 @@ import software.plusminus.browser.Find;
 @AllArgsConstructor
 public class SeleniumFind implements Find {
 
+    private static final String[] LABELLED_TAGS = {"input", "select", "textarea"};
+
     private SeleniumBrowser browser;
     private SearchContext searchContext;
 
@@ -22,6 +24,16 @@ public class SeleniumFind implements Find {
     public ElementCollector byText(String htmlTag, String text) {
         By by = By.xpath(".//" + htmlTag + "[normalize-space() = " + toXpathLiteral(text) + "]");
         return new SeleniumElementCollector(browser, searchContext, by);
+    }
+
+    @Override
+    public ElementCollector byLabel(String label) {
+        String labelPath = "label[normalize-space() = " + toXpathLiteral(label) + "]";
+        StringBuilder xpath = new StringBuilder(".//*[@id = //" + labelPath + "/@for]");
+        for (String tag : LABELLED_TAGS) {
+            xpath.append(" | .//").append(labelPath).append("//").append(tag);
+        }
+        return new SeleniumElementCollector(browser, searchContext, By.xpath(xpath.toString()));
     }
 
     private String toXpathLiteral(String value) {
