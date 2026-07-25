@@ -23,25 +23,26 @@ against the `protocol`, `host` and `port` from `BrowserSettings`:
 ```java
 Browser browser = Browser.create(BrowserSettings.build().port(8080));
 Page page = browser.go("/login.html");
-page.get("input[name=email]").sendKeys("user@example.com");
-page.get("button", "Sign in").click();             // a <button> with that exact text
-page.find().byLabel("Password").one().sendKeys("secret");   // the control a <label> belongs to
+page.find("input[name=email]").sendKeys("user@example.com");
+page.find("button", "Sign in").click();     // a <button> with that exact text
 ```
 
-`find(..)` builds a lazy lookup you finish with a cardinality check, `get(..)` is a
-shortcut for `find(..).one()`. `find()` opens the full chain — `bySelector(..)`,
-`byText(..)`, `byLabel(..)` — for lookups the shortcuts do not cover.
+`find(..)` returns the one matching element, waiting up to `timeoutInSeconds` for it and
+failing unless there is exactly one match. When you need a different lookup strategy or a
+different number of matches, `find()` opens the full chain — `bySelector(..)`,
+`byText(..)`, `byLabel(..)` — each returning an `ElementCollector`.
 
 `ElementCollector` verifies cardinality while collecting, turning lookups into assertions:
 
 ```java
-page.find(".error").none();                 // fails if any error is shown
-List<Element> rows = page.find("tr").min(2); // at least two rows expected
+page.find().bySelector(".error").none();                    // fails if any error is shown
+List<Element> rows = page.find().bySelector("tr").min(2);   // at least two rows expected
+page.find().byLabel("Password").one().sendKeys("secret");   // the control a <label> belongs to
 browser.cookies().add("token", "abc123");
 ```
 
 Because `Element` is a `Finder` too, any lookup can be scoped to a subtree:
-`page.get("#second-row").find().byLabel("Amount").one()` returns the control inside that
+`page.find("#second-row").find().byLabel("Amount").one()` returns the control inside that
 row, even when other rows carry the same label. `byLabel(..)` resolves the standard HTML
 association — a `<label for=..>` pointing at an `id`, or an `input` / `select` /
 `textarea` nested inside the label — and matches the label's text exactly.

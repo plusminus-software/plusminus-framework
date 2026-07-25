@@ -22,7 +22,7 @@ class SeleniumBrowserIntegrationTest {
     void indexPage() {
         Browser browser = Browser.create(BrowserSettings.build().port(8080));
         Page page = browser.go("/index.html");
-        Element htmlElement = page.find("html").one();
+        Element htmlElement = page.find("html");
         assertEquals("Test page", htmlElement.text());
     }
 
@@ -31,7 +31,7 @@ class SeleniumBrowserIntegrationTest {
         Browser browser = Browser.create(BrowserSettings.build().port(8080));
         browser.go("/index.html");
         Page page = browser.refresh();
-        assertEquals("Test page", page.find("html").one().text());
+        assertEquals("Test page", page.find("html").text());
     }
 
     @Test
@@ -39,7 +39,7 @@ class SeleniumBrowserIntegrationTest {
         Browser browser = Browser.create(BrowserSettings.build().port(8080));
         browser.go("/index.html");
         Page page = browser.currentPage();
-        assertEquals("Test page", page.find("html").one().text());
+        assertEquals("Test page", page.find("html").text());
         assertTrue(browser.url().endsWith("/index.html"), "unexpected url: " + browser.url());
     }
 
@@ -72,18 +72,18 @@ class SeleniumBrowserIntegrationTest {
                 .hideWindow(true)
                 .mobileWindow(true));
         Page page = browser.go("/index.html");
-        assertEquals("Test page", page.find("html").one().text());
+        assertEquals("Test page", page.find("html").text());
     }
 
     @Test
     void moveAndDragElements() {
         Browser browser = Browser.create(BrowserSettings.build().port(8080));
         Page page = browser.go("/elements.html");
-        Element source = page.find("#source").one();
-        Element target = page.find("#target").one();
+        Element source = page.find("#source");
+        Element target = page.find("#target");
         browser.moveToElement(source);
         browser.dragAndDrop(source, target);
-        assertNotNull(page.find("#target").one());
+        assertNotNull(page.find("#target"));
     }
 
     @Test
@@ -98,7 +98,7 @@ class SeleniumBrowserIntegrationTest {
     void absoluteUrl() {
         Browser browser = Browser.create(BrowserSettings.build().port(8080));
         Page page = browser.go("http://localhost:8080/index.html");
-        assertEquals("Test page", page.find("html").one().text());
+        assertEquals("Test page", page.find("html").text());
     }
 
     @Test
@@ -107,7 +107,7 @@ class SeleniumBrowserIntegrationTest {
         browser.go("/index.html");
         browser.go("/index.html");
         Page page = browser.go("/elements.html");
-        assertNotNull(page.find("#source").one());
+        assertNotNull(page.find("#source"));
     }
 
     @Test
@@ -121,21 +121,51 @@ class SeleniumBrowserIntegrationTest {
         Browser browser = Browser.create(BrowserSettings.build().port(8080));
         Page page = browser.go("/index.html");
         browser.go("/elements.html");
-        assertThrows(AssertionError.class, () -> page.find("html").one());
+        assertThrows(AssertionError.class, () -> page.find("html"));
     }
 
     @Test
     void findsElementByText() {
         Browser browser = Browser.create(BrowserSettings.build().port(8080));
         Page page = browser.go("/form.html");
-        assertEquals("Sign in", page.get("button", "Sign in").text());
+        assertEquals("Sign in", page.find("button", "Sign in").text());
+    }
+
+    @Test
+    void findsControlByLabel() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080));
+        Page page = browser.go("/form.html");
+        page.find().byLabel("Email").one().sendKeys("user@example.com");
+        assertEquals("user@example.com", page.find("#email").value());
+        assertEquals("yes", page.find().byLabel("Remember me").one().value());
+    }
+
+    @Test
+    void labelLookupIsScopedToTheElement() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080));
+        Page page = browser.go("/form.html");
+        page.find().byLabel("Amount").many(2);
+        Element secondRow = page.find("#second-row");
+        secondRow.find().byLabel("Amount").one().sendKeys("42");
+        assertEquals("42", page.find("#second-amount").value());
+        assertEquals("", page.find("#first-amount").value());
+    }
+
+    @Test
+    void labelLookupIsLazy() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080).timeoutInSeconds(1));
+        Page page = browser.go("/form.html");
+        page.find().byLabel("No such label").none();
+        assertThrows(RuntimeException.class, () -> page.find().byLabel("No such label").one());
     }
 
     @Test
     void elementCountMismatchBuildsMessage() {
         Browser browser = Browser.create(BrowserSettings.build().port(8080).timeoutInSeconds(1));
         Page page = browser.go("/index.html");
-        assertThrows(RuntimeException.class, () -> page.find("nosuchtag").atLeastOne());
-        assertThrows(RuntimeException.class, () -> page.find("nosuchtag").includeHidden().many(2));
+        assertThrows(RuntimeException.class,
+                () -> page.find().bySelector("nosuchtag").atLeastOne());
+        assertThrows(RuntimeException.class,
+                () -> page.find().bySelector("nosuchtag").includeHidden().many(2));
     }
 }
