@@ -32,8 +32,8 @@ public class SeleniumElement implements Element, WebElement {
     }
 
     @Override
-    public String value() {
-        return getAttribute("value");
+    public String attribute(String name) {
+        return getAttribute(name);
     }
 
     public WebElement webElement() {

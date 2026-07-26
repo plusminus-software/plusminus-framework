@@ -76,6 +76,11 @@ public class SeleniumBrowser implements Browser {
     }
 
     @Override
+    public String title() {
+        return driver().getTitle();
+    }
+
+    @Override
     public void hideWindow() {
         driver().manage().window().setPosition(new Point(-2000, 0));
     }

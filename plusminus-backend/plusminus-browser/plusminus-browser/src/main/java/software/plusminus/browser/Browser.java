@@ -17,6 +17,8 @@ public interface Browser {
 
     String url();
 
+    String title();
+
     void hideWindow();
 
     void desktopWindow();

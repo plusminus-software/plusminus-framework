@@ -43,9 +43,27 @@ browser.cookies().add("token", "abc123");
 
 Because `Element` is a `Finder` too, any lookup can be scoped to a subtree:
 `page.find("#second-row").find().byLabel("Amount").one()` returns the control inside that
-row, even when other rows carry the same label. `byLabel(..)` resolves the standard HTML
-association — a `<label for=..>` pointing at an `id`, or an `input` / `select` /
-`textarea` nested inside the label — and matches the label's text exactly.
+row, even when other rows carry the same label. `byLabel(..)` matches the label's text exactly
+and resolves three associations:
+
+1. a `<label for=..>` pointing at an `id`;
+2. an `input` / `select` / `textarea` nested inside the label;
+3. a label that does neither — the control is then looked for in the label's next sibling
+   element, which covers CSS frameworks that wrap the pair instead of linking it:
+   `<div class="field"><label>Name</label><div class="control"><input></div></div>`.
+
+The third rule only applies to labels that own their control in no other way, so a `for=..`
+or a nested control always wins.
+
+An `Element` reports its state through `text()`, `attribute(..)` and `value()` (a shortcut
+for `attribute("value")`), while the browser tells where it currently is through `url()`
+and `title()`:
+
+```java
+Element logo = page.find("a.logo img");
+assertEquals("/images/logo.png", logo.attribute("src"));
+assertEquals("Sign in - Example", browser.title());
+```
 
 Other niceties include `includeHidden()` / `onlyHidden()` visibility filters, window helpers
 (`mobileWindow()`, `desktopWindow()`, `hideWindow()`), `moveToElement(..)`,

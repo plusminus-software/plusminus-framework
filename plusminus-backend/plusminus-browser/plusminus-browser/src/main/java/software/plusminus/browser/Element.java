@@ -6,7 +6,11 @@ public interface Element extends Finder {
 
     String text();
 
-    String value();
+    String attribute(String name);
+
+    default String value() {
+        return attribute("value");
+    }
 
     void click();
 

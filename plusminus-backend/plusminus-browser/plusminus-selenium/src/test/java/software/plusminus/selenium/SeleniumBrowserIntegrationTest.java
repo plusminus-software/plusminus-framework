@@ -44,6 +44,23 @@ class SeleniumBrowserIntegrationTest {
     }
 
     @Test
+    void title() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080));
+        browser.go("/elements.html");
+        assertEquals("Elements page", browser.title());
+    }
+
+    @Test
+    void attribute() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080));
+        Page page = browser.go("/form.html");
+        Element remember = page.find("input[name=remember]");
+        assertEquals("checkbox", remember.attribute("type"));
+        assertEquals("yes", remember.attribute("value"));
+        assertEquals("yes", remember.value());
+    }
+
+    @Test
     void cookies() {
         Browser browser = Browser.create(BrowserSettings.build().port(8080));
         browser.go("/index.html");
@@ -138,6 +155,27 @@ class SeleniumBrowserIntegrationTest {
         page.find().byLabel("Email").one().sendKeys("user@example.com");
         assertEquals("user@example.com", page.find("#email").value());
         assertEquals("yes", page.find().byLabel("Remember me").one().value());
+    }
+
+    @Test
+    void findsControlWrappedTogetherWithLabel() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080));
+        Page page = browser.go("/form.html");
+        page.find().byLabel("Nickname").one().sendKeys("bob");
+        assertEquals("bob", page.find("#nickname").value());
+        page.find().byLabel("Comment").one().sendKeys("hi");
+        assertEquals("hi", page.find("#comment").value());
+    }
+
+    @Test
+    void wrapperLookupDoesNotLeakIntoLabelsThatOwnTheirControl() {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080).timeoutInSeconds(1));
+        Page page = browser.go("/form.html");
+        // "Remember me" nests its checkbox, so the next sibling must not be searched
+        assertEquals("yes", page.find().byLabel("Remember me").one().value());
+        // "Email" points at its input through for=..., same story
+        page.find().byLabel("Email").one().sendKeys("user@example.com");
+        assertEquals("user@example.com", page.find("#email").value());
     }
 
     @Test
