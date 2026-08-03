@@ -15,14 +15,43 @@
  */
 package software.plusminus.util;
 
-import com.google.common.base.CaseFormat;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass
 public class StringUtils {
-    
+
     public String enumNameToCamelCase(Enum<?> e) {
-        return CaseFormat.UPPER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, e.name());
+        return upperUnderscoreToLowerCamel(e.name());
     }
-    
+
+    public String upperUnderscoreToLowerCamel(String value) {
+        StringBuilder result = new StringBuilder(value.length());
+        boolean upperNext = false;
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c == '_') {
+                upperNext = true;
+                continue;
+            }
+            if (upperNext && result.length() > 0) {
+                result.append(Character.toUpperCase(c));
+            } else {
+                result.append(Character.toLowerCase(c));
+            }
+            upperNext = false;
+        }
+        return result.toString();
+    }
+
+    public String upperCamelToLowerHyphen(String value) {
+        StringBuilder result = new StringBuilder(value.length() + 4);
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (i > 0 && Character.isUpperCase(c)) {
+                result.append('-');
+            }
+            result.append(Character.toLowerCase(c));
+        }
+        return result.toString();
+    }
 }

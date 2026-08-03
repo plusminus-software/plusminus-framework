@@ -16,18 +16,19 @@
 package software.plusminus.util;
 
 import lombok.experimental.UtilityClass;
-import org.apache.commons.collections.BeanMap;
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.lang.Nullable;
 import software.plusminus.util.exception.UnknownMethodException;
 
 import java.beans.FeatureDescriptor;
+import java.beans.PropertyDescriptor;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -36,8 +37,18 @@ import java.util.stream.Stream;
 @UtilityClass
 public class ObjectUtils {
 
+    /* Returns a snapshot of the bean's readable properties, not a live view:
+       mutating the returned map does not write back to the bean. */
     public Map<String, Object> toMap(Object object) {
-        return new BeanMap(object);
+        BeanWrapper wrapper = new BeanWrapperImpl(object);
+        Map<String, Object> map = new LinkedHashMap<>();
+        for (PropertyDescriptor descriptor : wrapper.getPropertyDescriptors()) {
+            String name = descriptor.getName();
+            if (wrapper.isReadableProperty(name)) {
+                map.put(name, wrapper.getPropertyValue(name));
+            }
+        }
+        return map;
     }
 
     public String[] getNullPropertyNames(Object source) {
