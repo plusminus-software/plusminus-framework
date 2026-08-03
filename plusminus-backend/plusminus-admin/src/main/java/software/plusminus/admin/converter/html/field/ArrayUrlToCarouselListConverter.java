@@ -12,7 +12,7 @@ import software.plusminus.type.model.field.UrlField;
 @Component
 public class ArrayUrlToCarouselListConverter implements ArrayElementConverter<UrlField, CarouselList> {
 
-    @Value("${api.prefix:/api}")
+    @Value("${admin.api.prefix:/api}")
     private String apiPrefix;
 
     @Override

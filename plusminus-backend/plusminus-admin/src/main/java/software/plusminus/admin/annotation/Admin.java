@@ -20,7 +20,7 @@ public @interface Admin {
 
     /**
      * Custom API URI of the type. When empty (the default), the URI is derived from
-     * the type name: {@code ${api.prefix:/api}/} followed by the pluralized
+     * the type name: {@code ${admin.api.prefix:/api}/} followed by the pluralized
      * kebab-case type name.
      *
      * @return the custom API URI of the type

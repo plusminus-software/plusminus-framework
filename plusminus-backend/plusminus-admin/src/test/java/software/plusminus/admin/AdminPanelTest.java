@@ -64,20 +64,22 @@ public class AdminPanelTest extends BrowserTest {
 
     @Test
     public void navPanel() {
-        List<Element> types = find("nav.tabs li").includeHidden().many(2);
+        List<Element> types = find().bySelector("nav.tabs li").includeHidden().many(2);
         assertThat(types).extracting(Element::text)
                 .containsExactly("TestEntity", "ErrorEntity");
     }
 
     @Test
     public void typeTable() {
-        List<Element> columns = find("table thead th").many(HEADER_ROW.size());
+        List<Element> columns = find().bySelector("table thead th").many(HEADER_ROW.size());
         assertThat(columns).extracting(Element::text)
                 .containsExactlyElementsOf(HEADER_ROW);
 
-        List<Element> rows = find("table tbody tr").many(2);
-        List<Element> cells1 = rows.get(0).find("td").includeHidden().many(EXISTING_ROW_1.size());
-        List<Element> cells2 = rows.get(1).find("td").includeHidden().many(EXISTING_ROW_2.size());
+        List<Element> rows = find().bySelector("table tbody tr").many(2);
+        List<Element> cells1 = rows.get(0).find().bySelector("td").includeHidden()
+                .many(EXISTING_ROW_1.size());
+        List<Element> cells2 = rows.get(1).find().bySelector("td").includeHidden()
+                .many(EXISTING_ROW_2.size());
 
         assertThat(cells1).extracting(Element::text)
                 .containsExactlyElementsOf(EXISTING_ROW_1);
@@ -88,7 +90,7 @@ public class AdminPanelTest extends BrowserTest {
     @Test
     public void addEntity() {
         clickTestEntityNav();
-        find("button", "Add").one().click();
+        find("button", "Add").click();
         testModal(EMPTY_ROW, NEW_ROW, DataAction.CREATE);
         checkTable(Arrays.asList(EXISTING_ROW_1, EXISTING_ROW_2, NEW_ROW));
     }
@@ -124,14 +126,14 @@ public class AdminPanelTest extends BrowserTest {
     }
 
     private void clickTestEntityNav() {
-        find("a", "TestEntity").one().click();
+        find("a", "TestEntity").click();
     }
 
     private void testRow(List<String> currentValues, List<String> newValues,
                          DataAction action, List<List<String>> tableValuesAfterAction) {
         int index = CSV.indexOf(currentValues) - 1;
         clickTestEntityNav();
-        find("button", action.toString()).many(2)
+        find().byText("button", action.toString()).many(2)
                 .get(index).click();
         testModal(currentValues, newValues, action);
         checkTable(tableValuesAfterAction);
@@ -147,19 +149,19 @@ public class AdminPanelTest extends BrowserTest {
         }
 
         setValuesInModal(newValues);
-        find(".modal").one()
-                .find("button", action.toString()).one()
+        find(".modal")
+                .find("button", action.toString())
                 .click();
-        find(".modal").includeHidden().none();
+        find().bySelector(".modal").includeHidden().none();
     }
 
     private void checkTable(List<List<String>> tableValues) {
-        List<Element> rows = find("table tbody tr").many(tableValues.size());
+        List<Element> rows = find().bySelector("table tbody tr").many(tableValues.size());
         for (int i = 0; i < tableValues.size(); i++) {
             List<String> rowValues = new ArrayList<>(tableValues.get(i));
             rowValues.set(0, Integer.toString(i)); // set correct id
             Element row = rows.get(i);
-            List<Element> cells = row.find("td").many(rowValues.size());
+            List<Element> cells = row.find().bySelector("td").many(rowValues.size());
             assertThat(cells).extracting(Element::text).containsExactlyElementsOf(rowValues);
         }
     }
@@ -171,8 +173,9 @@ public class AdminPanelTest extends BrowserTest {
             columnHeaders.add(10, "EmbeddedString");
             unhide(findByLabel("Embedded", ".card"), "Create");
         }
-        find(".collapse a").max(1).forEach(Element::click);
-        List<Element> labels = find(".modal-card-body label").many(columnHeaders.size());
+        find().bySelector(".collapse a").max(1).forEach(Element::click);
+        List<Element> labels = find().bySelector(".modal-card-body label")
+                .many(columnHeaders.size());
         assertThat(labels).extracting(Element::text)
                 .containsExactlyElementsOf(columnHeaders);
     }
@@ -247,19 +250,19 @@ public class AdminPanelTest extends BrowserTest {
         unhide(embeddeds, "Show embedded");
         setInput(embeddeds, "EmbeddedInt", "33");
         setInput(embeddeds, "EmbeddedString", "Embedded 33");
-        embeddeds.find("button", "Add").includeHidden().one().click();
+        embeddeds.find().byText("button", "Add").includeHidden().one().click();
         checkTags(embeddeds, jsonToStrings(NEW_ROW.get(9)));
 
         Element relation = findByLabel("Relation", ".card");
         clearTags(relation);
         unhide(relation, "Show table");
-        relation.find("button", "Choose").includeHidden().many(2).get(0).click();
+        relation.find().byText("button", "Choose").includeHidden().many(2).get(0).click();
         checkTags(relation, NEW_ROW.get(10));
 
         Element relations = findByLabel("Relations", ".card");
         clearTags(relations);
         unhide(relations, "Show table");
-        relations.find("button", "Add").includeHidden().many(2)
+        relations.find().byText("button", "Add").includeHidden().many(2)
                 .forEach(Element::click);
         checkTags(relations, jsonToStrings(NEW_ROW.get(11)));
 
@@ -305,7 +308,8 @@ public class AdminPanelTest extends BrowserTest {
 
     private void checkInputTags(String label, String... values) {
         Element container = findByLabel(label, ".taginput");
-        List<Element> tags = container.find("span.tag").includeHidden().many(values.length);
+        List<Element> tags = container.find().bySelector("span.tag").includeHidden()
+                .many(values.length);
         assertThat(tags).extracting(Element::text).containsExactly(values);
     }
 
@@ -330,10 +334,11 @@ public class AdminPanelTest extends BrowserTest {
     }
 
     private void checkTags(Element container, String... values) {
-        if (values.length == 1 && values[0].equals("")) {
+        if (values.length == 1 && values[0].isEmpty()) {
             values = new String[0];
         }
-        List<Element> tags = container.find("span.tag").includeHidden().many(values.length);
+        List<Element> tags = container.find().bySelector("span.tag").includeHidden()
+                .many(values.length);
         for (int i = 0; i < tags.size(); i++) {
             String tagText = tags.get(i).text();
             String value = values[i];
@@ -366,10 +371,10 @@ public class AdminPanelTest extends BrowserTest {
 
     private void setInputTags(String label, String... values) {
         Element container = findByLabel(label, ".taginput");
-        container.find(".tag").includeHidden().min(0).stream()
-                .map(tag -> tag.find(".delete").includeHidden().one())
+        container.find().bySelector(".tag").includeHidden().min(0).stream()
+                .map(tag -> tag.find().bySelector(".delete").includeHidden().one())
                 .forEach(Element::click);
-        Element input = container.find("input").includeHidden().one();
+        Element input = container.find().bySelector("input").includeHidden().one();
         Stream.of(values).forEach(v -> input.sendKeys(v + Keys.ENTER));
     }
 
@@ -379,22 +384,22 @@ public class AdminPanelTest extends BrowserTest {
 
     private void setDropdownOptions(String label, String... values) {
         Element dropdown = findByLabel(label, ".dropdown");
-        Element dropdownButton = dropdown.find("button").includeHidden().one();
+        Element dropdownButton = dropdown.find().bySelector("button").includeHidden().one();
         dropdownButton.click();
-        dropdown.find("a.is-active").includeHidden().min(0)
+        dropdown.find().bySelector("a.is-active").includeHidden().min(0)
                 .forEach(Element::click);
         Stream.of(values)
-                .forEach(v -> dropdown.find("a", v).includeHidden().one().click());
+                .forEach(v -> dropdown.find().byText("a", v).includeHidden().one().click());
         dropdownButton.click();
     }
 
     private void clearTags(Element container) {
-        container.find(".tags").min(0)
-                .forEach(t -> t.find("a").includeHidden().one().click());
+        container.find().bySelector(".tags").min(0)
+                .forEach(t -> t.find().bySelector("a").includeHidden().one().click());
     }
 
     private void unhide(Element container, String hiderTextIfHided) {
-        container.find("a").includeHidden().min(0).stream()
+        container.find().bySelector("a").includeHidden().min(0).stream()
                 .filter(e -> hiderTextIfHided.equals(e.text()))
                 .findFirst()
                 .ifPresent(Element::click);
@@ -405,7 +410,8 @@ public class AdminPanelTest extends BrowserTest {
     }
 
     private Element findByLabel(Finder container, String label, String selector) {
-        return container.findWithLabel(label).bySelector(selector).includeHidden().one();
+        Element labelElement = container.find().byText("label", label).one();
+        return labelElement.parent().find().bySelector(selector).includeHidden().one();
     }
 
     private Select select(String label) {

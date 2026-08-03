@@ -34,7 +34,7 @@ the auto-configuration packages (the package of the `@SpringBootApplication` cla
 below it) plus any packages declared with `@EntityScan`. The annotation has two attributes:
 
 * `api` — custom API URI of the type. When empty (the default), the URI is derived from the type
-  name: `${plusminus.admin.api.prefix:/api}/` followed by the pluralized kebab-case type name
+  name: `${admin.api.prefix:/api}/` followed by the pluralized kebab-case type name
   (e.g. `Article` -> `/api/articles`).
 * `order` — order of the type's tab on the admin panel: lower values come first, ties are broken
   by the type name.
@@ -90,7 +90,7 @@ Top level:
 
 | Property | Default | Description |
 |---|---|---|
-| `plusminus.admin.api.prefix` | `/api` | Prefix of the API URIs the panel calls: the derived type URIs (`/api/articles`) and the upload URLs of `@CarouselList` fields. |
+| `admin.api.prefix` | `/api` | Prefix of the API URIs the panel calls: the derived type URIs (`/api/articles`) and the upload URLs of `@CarouselList` fields. |
 
 ## Security
 The admin controller is annotated with `@Role("admin")` from plusminus-authorization: when the
