@@ -1,7 +1,7 @@
 package software.plusminus.generator.typescript;
 
-import com.google.common.base.CaseFormat;
 import org.springframework.stereotype.Component;
+import software.plusminus.util.StringUtils;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -23,7 +23,7 @@ public class AngularTypescriptPathResolver implements TypescriptPathResolver {
         for (String suffix : getPathSuffixes(sourceClass, sourceType)) {
             path = path.resolve(suffix);
         }
-        String filename = CaseFormat.UPPER_CAMEL.to(CaseFormat.LOWER_HYPHEN, className) + ".ts";
+        String filename = StringUtils.upperCamelToLowerHyphen(className) + ".ts";
         path = path.resolve(filename);
         return path;
     }

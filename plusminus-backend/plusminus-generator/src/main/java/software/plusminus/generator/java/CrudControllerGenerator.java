@@ -1,10 +1,10 @@
 package software.plusminus.generator.java;
 
-import com.google.common.base.CaseFormat;
 import lombok.AllArgsConstructor;
 import org.atteo.evo.inflector.English;
 import org.springframework.stereotype.Component;
 import software.plusminus.generator.java.model.Class;
+import software.plusminus.util.StringUtils;
 
 import java.util.Arrays;
 
@@ -35,7 +35,7 @@ public class CrudControllerGenerator extends JavaClassGenerator {
 
     private String getUri(java.lang.Class<?> clazz) {
         String plural = English.plural(clazz.getSimpleName());
-        String hyphen = CaseFormat.UPPER_CAMEL.to(CaseFormat.LOWER_HYPHEN, plural);
+        String hyphen = StringUtils.upperCamelToLowerHyphen(plural);
         return "/api/" + hyphen;
     }
 }

@@ -1,13 +1,11 @@
 package software.plusminus.generator.typescript;
 
-import com.google.common.base.CaseFormat;
-import com.google.common.collect.ImmutableMap;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import lombok.AllArgsConstructor;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 import software.plusminus.generator.TemplateGenerator;
 import software.plusminus.generator.typescript.model.TypescriptClass;
+import software.plusminus.util.StringUtils;
 
 import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
@@ -23,6 +21,7 @@ import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -37,39 +36,43 @@ import java.util.stream.StreamSupport;
 @AllArgsConstructor
 public class TypescriptGenerator extends TemplateGenerator<TypescriptClass> {
 
-    @SuppressWarnings("squid:S1192")
-    private static final Map<String, String> JAVA_TYPE_TO_TYPESCRIPT_TYPE = ImmutableMap.<String, String>builder()
-            .put(String.class.getName(), "string")
-            .put(Boolean.class.getName(), "boolean")
-            .put(boolean.class.getName(), "boolean")
-            .put(Byte.class.getName(), "number")
-            .put(byte.class.getName(), "number")
-            .put(Character.class.getName(), "number")
-            .put(char.class.getName(), "number")
-            .put(Short.class.getName(), "number")
-            .put(short.class.getName(), "number")
-            .put(Integer.class.getName(), "number")
-            .put(int.class.getName(), "number")
-            .put(Long.class.getName(), "number")
-            .put(long.class.getName(), "number")
-            .put(Float.class.getName(), "number")
-            .put(float.class.getName(), "number")
-            .put(Double.class.getName(), "number")
-            .put(double.class.getName(), "number")
-            .put(Date.class.getName(), "Date")
-            .put(LocalDate.class.getName(), "string")
-            .put(LocalDateTime.class.getName(), "string")
-            .put(LocalTime.class.getName(), "string")
-            .put(Instant.class.getName(), "string")
-            .put(ZonedDateTime.class.getName(), "Date")
-            .put(UUID.class.getName(), "string")
-            .put(BigDecimal.class.getName(), "number")
-            .put(URL.class.getName(), "URL")
-            .build();
+    private static final Map<String, String> JAVA_TYPE_TO_TYPESCRIPT_TYPE = javaTypeToTypescriptType();
 
     private static final List<String> IGNORE_FIELDS = Collections.singletonList("$jacocoData");
 
     private AngularTypescriptPathResolver pathResolver;
+
+    @SuppressWarnings("squid:S1192")
+    private static Map<String, String> javaTypeToTypescriptType() {
+        Map<String, String> types = new LinkedHashMap<>();
+        types.put(String.class.getName(), "string");
+        types.put(Boolean.class.getName(), "boolean");
+        types.put(boolean.class.getName(), "boolean");
+        types.put(Byte.class.getName(), "number");
+        types.put(byte.class.getName(), "number");
+        types.put(Character.class.getName(), "number");
+        types.put(char.class.getName(), "number");
+        types.put(Short.class.getName(), "number");
+        types.put(short.class.getName(), "number");
+        types.put(Integer.class.getName(), "number");
+        types.put(int.class.getName(), "number");
+        types.put(Long.class.getName(), "number");
+        types.put(long.class.getName(), "number");
+        types.put(Float.class.getName(), "number");
+        types.put(float.class.getName(), "number");
+        types.put(Double.class.getName(), "number");
+        types.put(double.class.getName(), "number");
+        types.put(Date.class.getName(), "Date");
+        types.put(LocalDate.class.getName(), "string");
+        types.put(LocalDateTime.class.getName(), "string");
+        types.put(LocalTime.class.getName(), "string");
+        types.put(Instant.class.getName(), "string");
+        types.put(ZonedDateTime.class.getName(), "Date");
+        types.put(UUID.class.getName(), "string");
+        types.put(BigDecimal.class.getName(), "number");
+        types.put(URL.class.getName(), "URL");
+        return Collections.unmodifiableMap(types);
+    }
 
     @Override
     public String templateName() {
@@ -122,15 +125,16 @@ public class TypescriptGenerator extends TemplateGenerator<TypescriptClass> {
         if (currentFolders.isEmpty()) {
             path.append("./");
         } else {
-            path.append(StringUtils.repeat("../", currentFolders.size()));
+            for (int i = 0; i < currentFolders.size(); i++) {
+                path.append("../");
+            }
         }
 
         if (!toImportFolders.isEmpty()) {
             path.append(String.join("/", toImportFolders));
             path.append("/");
         }
-        path.append(CaseFormat.UPPER_CAMEL
-                .to(CaseFormat.LOWER_HYPHEN, toImport.getSimpleName()));
+        path.append(StringUtils.upperCamelToLowerHyphen(toImport.getSimpleName()));
 
         return String.format("import { %s } from '%s';", toImport.getSimpleName(), path);
     }
