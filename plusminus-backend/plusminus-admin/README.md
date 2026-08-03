@@ -1,6 +1,19 @@
 # plusminus-admin
 Simple out-of-the-box admin page implementation.
 
+## Getting started
+
+```xml
+<dependency>
+    <groupId>software.plusminus</groupId>
+    <artifactId>plusminus-admin</artifactId>
+    <version>1.0-SNAPSHOT</version>
+</dependency>
+```
+
+`AdminAutoconfig` is registered through `META-INF/spring.factories`, so the panel activates
+automatically in a Spring Boot application. It is also bundled by `plusminus-framework`.
+
 ## Admin panel runtime generator
 
 Generates CRUD admin panel for provided classes.
@@ -21,7 +34,7 @@ the auto-configuration packages (the package of the `@SpringBootApplication` cla
 below it) plus any packages declared with `@EntityScan`. The annotation has two attributes:
 
 * `api` — custom API URI of the type. When empty (the default), the URI is derived from the type
-  name: `${api.prefix:/api}/` followed by the pluralized kebab-case type name
+  name: `${plusminus.admin.api.prefix:/api}/` followed by the pluralized kebab-case type name
   (e.g. `Article` -> `/api/articles`).
 * `order` — order of the type's tab on the admin panel: lower values come first, ties are broken
   by the type name.
@@ -58,7 +71,7 @@ an empty admin panel.
 ### Form fields
 
 Top level:
-* all the fields of current-alevel class (but not parents)
+* all the fields of the current-level class (but not parents)
 * card with fields of parent class (every parent class has a separate field), able to be hidden/showed
 
 ### Supported field types
@@ -73,6 +86,12 @@ Top level:
 | Entity    | card with list&btn     | taginput + list&btn   |
 | Parent    | card with fields       | -                     |
 
+## Configuration
+
+| Property | Default | Description |
+|---|---|---|
+| `plusminus.admin.api.prefix` | `/api` | Prefix of the API URIs the panel calls: the derived type URIs (`/api/articles`) and the upload URLs of `@CarouselList` fields. |
+
 ## Security
 The admin controller is annotated with `@Role("admin")` from plusminus-authorization: when the
 plusminus-security/plusminus-authorization stack is present in the application, only authenticated users
@@ -85,7 +104,7 @@ bean is available the role probe is skipped and a warning is logged, because the
 scenario cannot be verified. If the probe requests cannot be performed at all (e.g. the
 server address is not connectable), a warning is logged and the application starts normally.
 
-## Upcomming to implement
+## Upcoming to implement
 
 * @JsonIgnore hides field 
 * Immutable fields are readonly on Update
@@ -104,3 +123,17 @@ server address is not connectable), a warning is logged and the application star
 ** Make Relation polymorphic (f. e. if type is Animal on UI it is possible to select Animal, Dog and Cat)
 ** Make pagination able to handle a big count of pages
 ** Boolean array type
+
+## Building
+
+Requires JDK 8. Build with the Maven wrapper:
+
+```bash
+./mvnw clean install
+```
+
+The build enforces Checkstyle, PMD, SpotBugs and JaCoCo coverage checks.
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
