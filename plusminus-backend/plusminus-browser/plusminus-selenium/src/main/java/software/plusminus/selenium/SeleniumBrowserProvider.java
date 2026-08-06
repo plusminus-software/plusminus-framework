@@ -8,6 +8,8 @@ public class SeleniumBrowserProvider implements BrowserProvider {
 
     @Override
     public Browser create(BrowserSettings settings) {
-        return new SeleniumBrowser(settings);
+        SeleniumBrowser browser = new SeleniumBrowser(settings);
+        browser.open();
+        return browser;
     }
 }

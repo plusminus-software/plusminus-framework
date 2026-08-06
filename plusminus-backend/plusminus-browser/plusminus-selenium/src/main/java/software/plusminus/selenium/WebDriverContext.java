@@ -13,8 +13,8 @@ import java.util.concurrent.ConcurrentHashMap;
 @Slf4j
 final class WebDriverContext {
 
-    private static final ThreadLocal<WebDriver> CURRENT_DRIVER = new ThreadLocal<>();
-    private static final ThreadLocal<Boolean> CURRENT_HEADLESS = new ThreadLocal<>();
+    private static final ThreadLocal<WebDriver> CURRENT_DRIVER = new InheritableThreadLocal<>();
+    private static final ThreadLocal<Boolean> CURRENT_HEADLESS = new InheritableThreadLocal<>();
     private static final Set<WebDriver> ALL_DRIVERS = ConcurrentHashMap.newKeySet();
 
     static {

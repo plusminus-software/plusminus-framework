@@ -9,6 +9,8 @@ import software.plusminus.browser.Element;
 import software.plusminus.browser.Page;
 
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -109,6 +111,20 @@ class SeleniumBrowserIntegrationTest {
         browser.open();
         assertNotNull(browser.url());
         browser.close();
+    }
+
+    @Test
+    void isUsableFromASpawnedThread() throws Exception {
+        Browser browser = Browser.create(BrowserSettings.build().port(8080));
+        browser.go("/index.html");
+
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        try {
+            String url = executor.submit(browser::url).get();
+            assertTrue(url.endsWith("/index.html"), "unexpected url: " + url);
+        } finally {
+            executor.shutdownNow();
+        }
     }
 
     @Test
