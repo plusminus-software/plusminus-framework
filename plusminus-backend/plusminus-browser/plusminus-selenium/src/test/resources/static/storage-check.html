@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Storage check page</title>
+</head>
+<body>
+<script>
+    // Renders the state only once it is known, so find("#result") waits rather than reading a
+    // half-populated element.
+    const render = rows => {
+        const result = document.createElement('div');
+        result.id = 'result';
+        result.textContent = 'rows=' + rows
+            + ' local=' + localStorage.getItem('key')
+            + ' session=' + sessionStorage.getItem('key');
+        document.body.appendChild(result);
+    };
+    const open = indexedDB.open('storage-page-db');
+    open.onsuccess = () => {
+        const db = open.result;
+        if (!db.objectStoreNames.contains('store')) {
+            db.close();
+            render('no-store');
+            return;
+        }
+        const count = db.transaction('store', 'readonly').objectStore('store').count();
+        count.onsuccess = () => {
+            db.close();
+            render(count.result);
+        };
+    };
+</script>
+</body>
+</html>

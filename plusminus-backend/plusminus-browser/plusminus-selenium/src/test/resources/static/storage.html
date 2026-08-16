@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Storage page</title>
+</head>
+<body>
+<div id="state">writing</div>
+<button id="log" onclick="console.error('error after the last navigation')">log</button>
+<script>
+    // Deliberately keeps the connection on window: that is the state a single-page application is
+    // in, and the one that makes a naive deleteDatabase() call block instead of deleting.
+    localStorage.setItem('key', 'stored');
+    sessionStorage.setItem('key', 'stored');
+    const request = indexedDB.open('storage-page-db', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('store');
+    request.onsuccess = () => {
+        const tx = request.result.transaction('store', 'readwrite');
+        tx.objectStore('store').put({ v: 1 }, 'seed');
+        window.keptOpen = request.result;
+        document.getElementById('state').textContent = 'written';
+    };
+    request.onerror = () => document.getElementById('state').textContent = 'failed';
+</script>
+</body>
+</html>

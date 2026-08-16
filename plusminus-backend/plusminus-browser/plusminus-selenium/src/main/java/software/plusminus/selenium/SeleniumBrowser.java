@@ -5,17 +5,15 @@ import org.openqa.selenium.Dimension;
 import org.openqa.selenium.Point;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.logging.LogEntries;
-import org.openqa.selenium.logging.LogEntry;
-import org.openqa.selenium.logging.LogType;
 import software.plusminus.browser.Browser;
 import software.plusminus.browser.BrowserCookies;
+import software.plusminus.browser.BrowserLog;
 import software.plusminus.browser.BrowserSettings;
+import software.plusminus.browser.BrowserStorage;
 import software.plusminus.browser.Element;
 import software.plusminus.browser.Page;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 
 @SuppressWarnings("checkstyle:ClassDataAbstractionCoupling")
@@ -123,6 +121,16 @@ public class SeleniumBrowser implements Browser {
         return new SeleniumBrowserCookies(this);
     }
 
+    @Override
+    public BrowserStorage storage() {
+        return new SeleniumBrowserStorage(this);
+    }
+
+    @Override
+    public BrowserLog log() {
+        return new SeleniumBrowserLog(this);
+    }
+
     public WebDriver driver() {
         return WebDriverContext.provide(settings);
     }
@@ -131,7 +139,7 @@ public class SeleniumBrowser implements Browser {
         return settings;
     }
 
-    private String buildUrl(String url) {
+    String buildUrl(String url) {
         if (url.contains("://")) {
             return url;
         }
@@ -140,12 +148,7 @@ public class SeleniumBrowser implements Browser {
     }
 
     private void checkErrorsInLogs() {
-        LogEntries logEntries = driver().manage().logs()
-                .get(LogType.BROWSER);
-        List<String> logs = logEntries.getAll().stream()
-                .map(LogEntry::getMessage)
-                .filter(settings.logsFilter())
-                .collect(Collectors.toList());
+        List<String> logs = log().readAll();
         if (!logs.isEmpty()) {
             throw new AssertionError("expected: <no errors in logs> but was: <" + logs + ">");
         }

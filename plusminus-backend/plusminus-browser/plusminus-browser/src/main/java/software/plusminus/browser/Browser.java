@@ -31,6 +31,10 @@ public interface Browser {
 
     BrowserCookies cookies();
 
+    BrowserStorage storage();
+
+    BrowserLog log();
+
     static Browser create() {
         return create(new BrowserSettings());
     }
