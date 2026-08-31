@@ -56,6 +56,41 @@ public class AnnotationUtilsTest {
     }
 
     @Test
+    public void getAnnotationTakesTheFirstAnnotatedElement() throws Exception {
+        Field plain = Hierarchy.MarkedBase.class.getDeclaredField("plainField");
+        Field marked = Hierarchy.MarkedBase.class.getDeclaredField("markedField");
+        Marker marker = AnnotationUtils.getAnnotation(Marker.class, plain, marked);
+        assertThat(marker.value()).isEqualTo("field");
+    }
+
+    @Test
+    public void getAnnotationSkipsNullElements() throws Exception {
+        Field marked = Hierarchy.MarkedBase.class.getDeclaredField("markedField");
+        Marker marker = AnnotationUtils.getAnnotation(Marker.class, null, marked);
+        assertThat(marker.value()).isEqualTo("field");
+    }
+
+    @Test
+    public void getAnnotationWalksMethodHierarchy() throws Exception {
+        Method method = Hierarchy.MethodChild.class.getMethod("task");
+        Marker marker = AnnotationUtils.getAnnotation(Marker.class, method);
+        assertThat(marker.value()).isEqualTo("base-method");
+    }
+
+    @Test
+    public void getAnnotationDoesNotFallBackToDeclaringClass() throws Exception {
+        Field plain = Hierarchy.MarkedBase.class.getDeclaredField("plainField");
+        Marker marker = AnnotationUtils.getAnnotation(Marker.class, plain);
+        assertThat(marker).isNull();
+    }
+
+    @Test
+    public void getAnnotationReturnsNullWithoutElements() {
+        Marker marker = AnnotationUtils.getAnnotation(Marker.class);
+        assertThat(marker).isNull();
+    }
+
+    @Test
     public void findAnnotationByStringOnClass() {
         Annotation annotation = AnnotationUtils.findAnnotation("Marker", Hierarchy.MarkedChild.class);
         assertThat(annotation).isNotNull();

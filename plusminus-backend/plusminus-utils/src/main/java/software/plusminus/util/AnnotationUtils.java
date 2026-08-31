@@ -19,6 +19,7 @@ import lombok.experimental.UtilityClass;
 import org.springframework.lang.Nullable;
 
 import java.lang.annotation.Annotation;
+import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
@@ -105,6 +106,16 @@ public class AnnotationUtils {
         return findAnnotation(annotationType, method.getDeclaringClass());
     }
 
+    @Nullable
+    public <T extends Annotation> T getAnnotation(Class<T> annotationType, AnnotatedElement... elements) {
+        return Stream.of(elements)
+                .filter(Objects::nonNull)
+                .map(element -> getElementAnnotation(annotationType, element))
+                .filter(Objects::nonNull)
+                .findFirst()
+                .orElse(null);
+    }
+
     public List<Annotation> mergeAnnotations(List<Annotation> primary, List<Annotation> secondary) {
         Set<Class<? extends Annotation>> primaryTypes = primary.stream()
                 .map(Annotation::annotationType)
@@ -159,6 +170,18 @@ public class AnnotationUtils {
                 .anyMatch(annotation -> annotation.annotationType().getSimpleName().equalsIgnoreCase(annotationType));
     }
     
+    @Nullable
+    private <T extends Annotation> T getElementAnnotation(Class<T> annotationType, AnnotatedElement element) {
+        if (element instanceof Method) {
+            return MethodUtils.getMethodsHierarchy((Method) element)
+                    .map(m -> m.getAnnotation(annotationType))
+                    .filter(Objects::nonNull)
+                    .findFirst()
+                    .orElse(null);
+        }
+        return element.getAnnotation(annotationType);
+    }
+
     @Nullable
     private Annotation findFirstAnnotation(Annotation[] annotations, String annotationType) {
         return Stream.of(annotations)
