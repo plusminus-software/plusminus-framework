@@ -9,7 +9,11 @@ public class SeleniumBrowserStorage implements BrowserStorage {
 
     private static final String CLEAR_INDEXED_DB =
             "const done = arguments[arguments.length - 1];"
+                    + "const denied = e => e && e.name === 'SecurityError';"
                     + "try {"
+                    + "  if (location.protocol !== 'http:' && location.protocol !== 'https:') {"
+                    + "    done('unavailable'); return;"
+                    + "  }"
                     + "  if (!indexedDB || !indexedDB.databases) { done('unsupported'); return; }"
                     + "  indexedDB.databases()"
                     + "    .then(infos => Promise.all(infos.map(info => new Promise((resolve, reject) => {"
@@ -27,7 +31,7 @@ public class SeleniumBrowserStorage implements BrowserStorage {
                     + "      };"
                     + "    }))))"
                     + "    .then(() => done('success'))"
-                    + "    .catch(e => done(String(e.message || e)));"
+                    + "    .catch(e => done(denied(e) ? 'unavailable' : String(e.message || e)));"
                     + "} catch (e) { done('unavailable'); }";
 
     private static final String CLEAR_LOCAL_STORAGE = "try { localStorage.clear(); } catch (e) { }";

@@ -9,6 +9,7 @@ import software.plusminus.browser.Page;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -35,6 +36,17 @@ class SeleniumBrowserStorageAndLogsIntegrationTest {
 
         assertEquals("rows=0 local=null session=null",
                 browser.go("/storage-check.html").find("#result").text());
+    }
+
+    @Test
+    void clearsStorageOnAnOpaqueOriginWithoutFailing() {
+        Browser browser = browser();
+        ((SeleniumBrowser) browser).driver().get("data:,");
+        BrowserStorage storage = browser.storage();
+
+        assertDoesNotThrow(storage::clearIndexedDb);
+        assertDoesNotThrow(storage::clearLocalStorage);
+        assertDoesNotThrow(storage::clearSessionStorage);
     }
 
     @Test
