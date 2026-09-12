@@ -24,7 +24,7 @@ public class SeleniumBrowser implements Browser {
 
     @Override
     public void open() {
-        driver();
+        WebDriverContext.open(settings);
     }
 
     @Override
