@@ -49,6 +49,49 @@ public class ApiServiceTest {
         assertThat(url).isEqualTo("/api/plain-entities");
     }
 
+    @Test
+    public void writesToTheSameUrlItReadsFrom() {
+        Type type = parseService.parse(BetaEntity.class);
+
+        String url = apiService.getWriteUrl(type);
+
+        assertThat(url).isEqualTo("/api/beta-entities");
+    }
+
+    @Test
+    public void readsFromTheDataControllerByClassName() {
+        useDataController();
+        Type type = parseService.parse(BetaEntity.class);
+
+        String url = apiService.getUrl(type);
+
+        assertThat(url).isEqualTo("/data/BetaEntity");
+    }
+
+    @Test
+    public void writesToTheDataControllerItself() {
+        useDataController();
+        Type type = parseService.parse(BetaEntity.class);
+
+        String url = apiService.getWriteUrl(type);
+
+        assertThat(url).isEqualTo("/data");
+    }
+
+    @Test
+    public void keepsTheAdminApiAttributeWithTheDataController() {
+        useDataController();
+        Type type = parseService.parse(CustomApiEntity.class);
+
+        assertThat(apiService.getUrl(type)).isEqualTo("/custom/custom-api-url");
+        assertThat(apiService.getWriteUrl(type)).isEqualTo("/custom/custom-api-url");
+    }
+
+    private void useDataController() {
+        ReflectionTestUtils.setField(apiService, "apiPrefix", "/data");
+        ReflectionTestUtils.setField(apiService, "data", true);
+    }
+
     /* Deliberately a nested class: its name is not resolvable from the parsed
        namespace + name pair, which also covers the url of a type
        that is not backed by a loadable top-level class */

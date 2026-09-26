@@ -11,8 +11,8 @@ import software.plusminus.type.model.field.UrlField;
 @Component
 public class UrlToCarouselListConverter implements ElementConverter<UrlField, CarouselList> {
 
-    @Value("${admin.api.prefix:/api}")
-    private String apiPrefix;
+    @Value("${admin.upload.prefix:${admin.api.prefix:/api}}")
+    private String uploadPrefix;
 
     @Override
     public Class<UrlField> fieldType() {
@@ -33,7 +33,7 @@ public class UrlToCarouselListConverter implements ElementConverter<UrlField, Ca
         carouselList.setName(field.getName());
         Upload upload = new Upload();
         upload.setDragAndDrop(true);
-        upload.setUrl(apiPrefix + "/%s/" + field.getName());
+        upload.setUrl(uploadPrefix + "/%s/" + field.getName());
         carouselList.setUpload(upload);
         carouselList.setSingle(true);
         return carouselList;

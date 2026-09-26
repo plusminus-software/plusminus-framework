@@ -90,7 +90,12 @@ Top level:
 
 | Property | Default | Description |
 |---|---|---|
-| `admin.api.prefix` | `/api` | Prefix of the API URIs the panel calls: the derived type URIs (`/api/articles`) and the upload URLs of `@CarouselList` fields. |
+| `admin.api.prefix` | `/api` | Prefix of the derived type URIs the panel calls (`/api/articles`). |
+| `admin.api.data` | `false` | Talk to plusminus-data's `DataController` instead of one controller per type: read a page from `${admin.api.prefix}/Article` and send every create, update and delete to `${admin.api.prefix}` itself, the type named by the body's `class`. Set `admin.api.prefix=/data` with it. A type's own `@Admin(api)` still wins. |
+| `admin.upload.prefix` | `${admin.api.prefix}` | Prefix of the upload URLs of `@CarouselList` fields: `${admin.upload.prefix}/{id}/{field}`. |
+
+A type's API is also what anybody else can call, so it has to be closed to everybody but the
+admin: the panel's own page is checked (see below), the endpoints it calls are not.
 
 ## Security
 The admin controller is annotated with `@Role("admin")` from plusminus-authorization: when the

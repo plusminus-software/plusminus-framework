@@ -24,7 +24,7 @@ public class ModalConverter {
         modal.setAction(action);
         modal.setColor(colorService.getColor(action));
         modal.setTitle(generateTitle(type.getName(), action));
-        modal.setUrl(apiService.getUrl(type));
+        modal.setUrl(apiService.getWriteUrl(type));
 
         return modal;
     }
