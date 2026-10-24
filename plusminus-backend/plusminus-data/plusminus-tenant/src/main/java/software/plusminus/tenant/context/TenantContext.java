@@ -15,7 +15,7 @@ public class TenantContext implements Context<String> {
     private List<TenantProvider> providers;
 
     @Override
-    public String get() {
+    public String supply() {
         return providers.stream()
                 .map(TenantProvider::currentTenant)
                 .filter(Objects::nonNull)

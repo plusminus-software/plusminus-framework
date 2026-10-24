@@ -18,7 +18,7 @@ public class DeviceContext implements Context<String> {
 
     @Nullable
     @Override
-    public String get() {
+    public String supply() {
         return securityContext.optional()
                 .map(Security::getParameters)
                 .map(others -> others.get(DeviceSecurityParameterProvider.PARAMETER_NAME))

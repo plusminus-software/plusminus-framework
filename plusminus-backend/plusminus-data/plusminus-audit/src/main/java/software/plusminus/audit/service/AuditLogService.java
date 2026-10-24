@@ -37,7 +37,7 @@ public class AuditLogService {
     private final TransactionIdProvider transactionIdProvider;
     private final AuditLogRepository repository;
     private final ApplicationEventPublisher eventPublisher;
-    private TransactionalContext<List<AuditLog<?>>> currentAuditLogs = TransactionalContext.of(ArrayList::new);
+    private Context<List<AuditLog<?>>> currentAuditLogs = TransactionalContext.of(ArrayList::new);
 
     @Transactional(propagation = Propagation.MANDATORY)
     public <T> AuditLog<T> log(T entity, CrudAction action) {

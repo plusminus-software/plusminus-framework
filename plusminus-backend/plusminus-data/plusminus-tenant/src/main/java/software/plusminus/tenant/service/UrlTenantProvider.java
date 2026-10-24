@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.annotation.Order;
 import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Component;
-import software.plusminus.context.WritableContext;
+import software.plusminus.context.Context;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -20,7 +20,7 @@ import javax.servlet.http.HttpServletRequest;
 @Component
 public class UrlTenantProvider implements TenantProvider {
 
-    private WritableContext<HttpServletRequest> requestContext;
+    private Context<HttpServletRequest> requestContext;
     
     @Nullable
     @Override
