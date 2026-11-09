@@ -9,10 +9,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Spy;
 import org.mockito.junit.MockitoJUnitRunner;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
+import org.springframework.data.domain.SliceImpl;
 import org.springframework.data.domain.Sort;
 import software.plusminus.audit.context.DeviceContext;
 import software.plusminus.audit.model.AuditLog;
@@ -98,7 +98,7 @@ public class AuditSyncServiceTest {
         String ignoreDevice = "test client";
         Long offset = 4L;
         Pageable pageable = PageRequest.of(0, 3, Sort.by(Sort.Direction.DESC, "number"));
-        Page<AuditLog<?>> page = new PageImpl(Arrays.asList(auditLog1, auditLog2, auditLog3), pageable, 100L);
+        Slice<AuditLog<?>> page = new SliceImpl(Arrays.asList(auditLog1, auditLog2, auditLog3), pageable, true);
         when(auditLogRepository.findByEntityTypeInAndDeviceIsNotAndNumberGreaterThanAndCurrentTrue(
                 Arrays.asList(TestEntity.class.getName(), InnerEntity.class.getName()),
                 ignoreDevice,

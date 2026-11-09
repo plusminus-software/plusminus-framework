@@ -2,6 +2,7 @@ package software.plusminus.audit.repository;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
@@ -20,11 +21,11 @@ public interface AuditLogRepository extends Repository<AuditLog<?>, Long> {
     <T> List<AuditLog<T>> findByEntityTypeAndEntityIdAndCurrentTrue(String entityType, Long entityId);
 
     @SuppressWarnings("squid:S1452")
-    <T> Page<AuditLog<? extends T>> findByEntityTypeInAndNumberGreaterThanAndCurrentTrue(
+    <T> Slice<AuditLog<? extends T>> findByEntityTypeInAndNumberGreaterThanAndCurrentTrue(
             List<String> types, Long numberGreaterThan, Pageable pageable);
 
     @SuppressWarnings("squid:S1452")
-    <T> Page<AuditLog<? extends T>> findByEntityTypeInAndDeviceIsNotAndNumberGreaterThanAndCurrentTrue(
+    <T> Slice<AuditLog<? extends T>> findByEntityTypeInAndDeviceIsNotAndNumberGreaterThanAndCurrentTrue(
             List<String> types, String ignoreDevice, Long numberGreaterThan, Pageable pageable);
 
     @SuppressWarnings("squid:S1452")

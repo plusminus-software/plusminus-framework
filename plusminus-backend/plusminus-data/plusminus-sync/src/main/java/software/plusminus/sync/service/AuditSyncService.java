@@ -4,9 +4,9 @@ import org.hibernate.Hibernate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.core.annotation.AnnotationUtils;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -70,7 +70,7 @@ public class AuditSyncService implements SyncService {
                 .collect(Collectors.toList());
 
         Pageable pageable = PageRequest.of(0, size, Sort.by(direction, "number"));
-        Page<AuditLog<? extends ApiObject>> page;
+        Slice<AuditLog<? extends ApiObject>> page;
         if (excludeCurrentDevice) {
             String ignoreDevice = deviceContext.get();
             if (ignoreDevice == null) {
