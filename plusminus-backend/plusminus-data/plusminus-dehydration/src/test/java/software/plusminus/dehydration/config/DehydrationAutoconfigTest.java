@@ -1,5 +1,6 @@
 package software.plusminus.dehydration.config;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import org.junit.Before;
@@ -11,8 +12,12 @@ import software.plusminus.dehydration.fixtures.AProxy;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static software.plusminus.check.Checks.check;
@@ -54,6 +59,29 @@ public class DehydrationAutoconfigTest {
     }
 
     @Test
+    public void keepsWhatThePropertyAsksFor() throws Exception {
+        doAnswer(invocation -> {
+            invocation.<Runnable>getArgument(0).run();
+            return null;
+        }).when(context).runWithDehydration(any());
+        A entity = new A();
+        entity.setId(1L);
+        entity.setName("ignored");
+        A other = new A();
+        other.setId(2L);
+        other.setName("kept");
+        Holder holder = new Holder();
+        holder.entities = Collections.singletonList(entity);
+        holder.others = Collections.singletonList(other);
+
+        String json = mapper.writeValueAsString(holder);
+
+        check(json.contains("\"id\":1")).isTrue();
+        check(json.contains("ignored")).isFalse();
+        check(json.contains("kept")).isTrue();
+    }
+
+    @Test
     public void serializesNonEntityWithDefaultSerializer() throws Exception {
         PlainObject plainObject = new PlainObject();
 
@@ -75,6 +103,21 @@ public class DehydrationAutoconfigTest {
         String json = isolatedMapper.writeValueAsString(new PlainObject());
 
         check(json).isJson().is("{\"name\":\"test\"}");
+    }
+
+    public static class Holder {
+
+        @JsonIgnoreProperties("name")
+        private List<A> entities;
+        private List<A> others;
+
+        public List<A> getEntities() {
+            return entities;
+        }
+
+        public List<A> getOthers() {
+            return others;
+        }
     }
 
     public static class PlainObject {
