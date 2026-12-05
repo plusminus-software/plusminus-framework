@@ -37,6 +37,7 @@ public class AuditLogService {
     private final TransactionIdProvider transactionIdProvider;
     private final AuditLogRepository repository;
     private final ApplicationEventPublisher eventPublisher;
+    private final AuditLogLocker locker;
     private Context<List<AuditLog<?>>> currentAuditLogs = TransactionalContext.of(ArrayList::new);
 
     @Transactional(propagation = Propagation.MANDATORY)
@@ -52,6 +53,9 @@ public class AuditLogService {
         AuditLog<T> auditLog = prepareAuditLog(entity, action, transactionId);
         auditLog.setEntityType(entityType);
         auditLog.setEntityId(entityId);
+        if (currentAuditLogs.get().isEmpty()) {
+            locker.lock();
+        }
         currentAuditLogs.get().add(auditLog);
         repository.save(auditLog);
         eventPublisher.publishEvent(auditLog);
