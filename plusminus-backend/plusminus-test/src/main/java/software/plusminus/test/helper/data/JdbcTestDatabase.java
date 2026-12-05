@@ -25,7 +25,7 @@ public class JdbcTestDatabase implements TestDatabase {
     private static final String MYSQL = "mysql";
     private static final String H2 = "h2";
     private static final Set<String> SUPPORTED_DBS = new HashSet<>(Arrays.asList(POSTGRESQL, MYSQL, H2));
-    private static final Set<String> IGNORING_TABLES = Stream.of("flyway_schema_history")
+    private static final Set<String> IGNORING_TABLES = Stream.of("flyway_schema_history", "audit_log_lock")
             .collect(Collectors.toSet());
 
     private DataSource dataSource;
@@ -107,7 +107,7 @@ public class JdbcTestDatabase implements TestDatabase {
         String deletePrefix = "DELETE FROM ";
         try (Statement stmt = connection.createStatement()) {
             for (String table : tableNames) {
-                if (IGNORING_TABLES.contains(table)) {
+                if (IGNORING_TABLES.contains(table.toLowerCase())) {
                     continue;
                 }
                 if (dbName.contains(POSTGRESQL)) {
