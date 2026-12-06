@@ -24,6 +24,10 @@ public class NumberCheck<T extends Number> extends AbstractCheck<T> {
         isNumber(expected);
     }
 
+    public void is(long expected) {
+        isNumber(expected);
+    }
+
     @Override
     public NumberCheck<T> isNot(T unexpected) {
         super.isNot(unexpected);

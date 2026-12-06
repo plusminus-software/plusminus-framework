@@ -21,6 +21,26 @@ public class NumberCheckTest {
     }
 
     @Test
+    public void isLongOk() {
+        check(1).is(1L);
+    }
+
+    @Test
+    public void isLongFail() {
+        assertFail(() -> check(1).is(2L), 1, 2L);
+    }
+
+    @Test
+    public void isLongOnLongOk() {
+        check(Long.MAX_VALUE).is(Long.MAX_VALUE);
+    }
+
+    @Test
+    public void isLongOnLongFail() {
+        assertFail(() -> check(1L).is(2L), 1L, 2L);
+    }
+
+    @Test
     public void positiveOk() {
         check(1).isPositive();
     }
