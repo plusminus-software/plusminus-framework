@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{contextPath}}/buefy/vendor/buefy.min.css">
+    <link rel="stylesheet" href="{{contextPath}}/buefy/vendor/materialdesignicons/css/materialdesignicons.min.css">
+    <!--link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css"-->
+</head>
+
+<body>
+    <div id="app" class="container">
+    {{#panel}}
+    {{#tabs}}
+        {{>buefy/tabs}}
+    {{/tabs}}
+    {{/panel}}
+    </div>
+
+    <script src="{{contextPath}}/buefy/vendor/vue.js"></script>
+    <!-- Full bundle -->
+    <script src="{{contextPath}}/buefy/vendor/buefy.min.js"></script>
+    <script src="{{contextPath}}/buefy/vendor/vue-resource.js"></script>
+    <script src="{{contextPath}}/buefy/modal.js"></script>
+    <script src="{{contextPath}}/buefy/embedded.js"></script>
+    <script src="{{contextPath}}/buefy/taglist-embedded.js"></script>
+    <script src="{{contextPath}}/buefy/taglist-relation.js"></script>
+    <script src="{{contextPath}}/buefy/relation.js"></script>
+    <script src="{{contextPath}}/buefy/table.js"></script>
+    <script src="{{contextPath}}/buefy/vendor/JSOG.js"></script>
+
+    <script>
+        var typeTable = createTableComponent('type-table');
+        var typeModal = createModalComponent('type-modal');
+        var embedded = createEmbeddedComponent('embedded');
+        var relation = createRelationComponent('relation');
+        var taglistEmbedded = createTaglistEmbeddedComponent('taglist-embedded');
+        var taglistRelation = createTaglistRelationComponent('taglist-relation');
+        new Vue({
+            el: '#app',
+            components: {
+                typeTable: typeTable,
+                typeModal: typeModal,
+                embedded: embedded,
+                relation: relation,
+                taglistEmbedded: taglistEmbedded,
+                taglistRelation: taglistRelation
+            }
+        });
+    </script>
+
+    <style>
+    .scrollable { overflow: auto !important; }
+    </style>
+</body>
+</html>
