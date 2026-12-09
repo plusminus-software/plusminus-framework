@@ -1,0 +1,17 @@
+{{#imports}}
+{{.}}
+{{#-last}}
+
+{{/-last}}
+{{/imports}}
+{{title}} {
+  {{#fields}}
+  {{.}}
+  {{/fields}}
+  {{#constructor}}
+
+  constructor() {
+  {{.}}
+  }
+  {{/constructor}}
+}
