@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Aggregator only: modules inherit from software.plusminus:plusminus-parent (separate repo), not from this pom. -->
+    <groupId>software.plusminus</groupId>
+    <artifactId>plusminus-backend</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>Plusminus Backend</name>
+    <description>Aggregator for the Plusminus backend libraries</description>
+
+    <modules>
+        <module>plusminus-utils</module>
+        <module>plusminus-spring</module>
+        <module>plusminus-browser</module>
+        <module>plusminus-check</module>
+        <module>plusminus-type</module>
+        <module>plusminus-context</module>
+        <module>plusminus-file</module>
+        <module>plusminus-security</module>
+        <module>plusminus-test</module>
+        <module>plusminus-collection</module>
+        <module>plusminus-job</module>
+        <module>plusminus-generator</module>
+        <module>plusminus-replacer</module>
+        <module>plusminus-admin</module>
+        <module>plusminus-data</module>
+        <module>plusminus-framework</module>
+    </modules>
+</project>
