@@ -1,0 +1,160 @@
+package software.plusminus.selenium;
+
+import lombok.AllArgsConstructor;
+import org.openqa.selenium.Dimension;
+import org.openqa.selenium.Point;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.interactions.Actions;
+import software.plusminus.browser.Browser;
+import software.plusminus.browser.BrowserCookies;
+import software.plusminus.browser.BrowserLog;
+import software.plusminus.browser.BrowserSettings;
+import software.plusminus.browser.BrowserStorage;
+import software.plusminus.browser.Element;
+import software.plusminus.browser.Page;
+
+import java.util.List;
+
+
+@SuppressWarnings("checkstyle:ClassDataAbstractionCoupling")
+@AllArgsConstructor
+public class SeleniumBrowser implements Browser {
+
+    private BrowserSettings settings;
+
+    @Override
+    public void open() {
+        WebDriverContext.open(settings);
+    }
+
+    @Override
+    public void close() {
+        WebDriverContext.close();
+    }
+
+    @Override
+    public Page go(String url) {
+        WebDriver driver = driver();
+        url = buildUrl(url);
+        if (settings.forcePageReload() || !driver.getCurrentUrl().equals(url)) {
+            settings.beforePageLoads().run();
+            driver.get(url);
+            settings.afterPageLoads().run();
+        }
+        checkErrorsInLogs();
+        if (settings.hideWindow()) {
+            hideWindow();
+        }
+        if (settings.mobileWindow()) {
+            mobileWindow();
+        } else {
+            desktopWindow();
+        }
+        return new SeleniumPage(this, url);
+    }
+
+    @Override
+    public Page refresh() {
+        WebDriver driver = driver();
+        settings.beforePageLoads().run();
+        driver.navigate().refresh();
+        settings.afterPageLoads().run();
+        checkErrorsInLogs();
+        return new SeleniumPage(this, driver.getCurrentUrl());
+    }
+
+    @Override
+    public Page currentPage() {
+        return new SeleniumPage(this, driver().getCurrentUrl());
+    }
+
+    @Override
+    public String url() {
+        return driver().getCurrentUrl();
+    }
+
+    @Override
+    public String title() {
+        return driver().getTitle();
+    }
+
+    @Override
+    public void hideWindow() {
+        driver().manage().window().setPosition(new Point(-2000, 0));
+    }
+
+    @Override
+    public void desktopWindow() {
+        WebDriver.Window window = driver().manage().window();
+        Dimension dimension = window.getSize();
+        window.setSize(new Dimension(dimension.getHeight() * 16 / 9, dimension.getHeight()));
+    }
+
+    @Override
+    public void mobileWindow() {
+        WebDriver.Window window = driver().manage().window();
+        Dimension dimension = window.getSize();
+        int height = dimension.getHeight();
+        int width = height * 9 / 16;
+        if (width > 500) {
+            width = 500;
+        }
+        window.setSize(new Dimension(width, height));
+    }
+
+    @Override
+    public void moveToElement(Element element) {
+        Actions actions = new Actions(driver());
+        actions.moveToElement(toSeleniumElement(element).webElement())
+                .build().perform();
+    }
+
+    @Override
+    public void dragAndDrop(Element from, Element to) {
+        Actions actions = new Actions(driver());
+        actions.dragAndDrop(toSeleniumElement(from).webElement(), toSeleniumElement(to).webElement())
+                .build().perform();
+    }
+
+    @Override
+    public BrowserCookies cookies() {
+        return new SeleniumBrowserCookies(this);
+    }
+
+    @Override
+    public BrowserStorage storage() {
+        return new SeleniumBrowserStorage(this);
+    }
+
+    @Override
+    public BrowserLog log() {
+        return new SeleniumBrowserLog(this);
+    }
+
+    public WebDriver driver() {
+        return WebDriverContext.provide(settings);
+    }
+
+    public BrowserSettings settings() {
+        return settings;
+    }
+
+    String buildUrl(String url) {
+        if (url.contains("://")) {
+            return url;
+        }
+        return String.format("%s://%s:%s%s",
+                settings.protocol(), settings.host(), settings.port(), url);
+    }
+
+    private void checkErrorsInLogs() {
+        List<String> logs = log().readAll();
+        if (!logs.isEmpty()) {
+            throw new AssertionError("expected: <no errors in logs> but was: <" + logs + ">");
+        }
+    }
+
+    private SeleniumElement toSeleniumElement(Element element) {
+        return (SeleniumElement) element;
+    }
+}
