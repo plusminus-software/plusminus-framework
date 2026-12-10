@@ -16,20 +16,20 @@
 
     <name>Plusminus Admin</name>
     <description>Simple out-of-the-box admin page implementation.</description>
-    <url>https://github.com/plusminus-software/plusminus-admin</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-admin</url>
 
     <scm>
-        <connection>scm:git:git://github.com/plusminus-software/plusminus-admin.git</connection>
+        <connection>scm:git:git://github.com/plusminus-software/plusminus-framework.git</connection>
         <developerConnection>scm:git:ssh://github.com:plusminus-software/plusminus-admin.git</developerConnection>
-        <url>https://github.com/plusminus-software/plusminus-admin/tree/main</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-admin</url>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-admin/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-admin/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>

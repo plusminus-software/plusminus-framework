@@ -16,21 +16,21 @@
 
     <name>Plusminus Collection</name>
     <description>Set of specific collection implementations</description>
-    <url>https://github.com/plusminus-software/plusminus-collection</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-collection</url>
 
     <scm>
-        <url>https://github.com/plusminus-software/plusminus-collection/tree/main</url>
-        <connection>scm:git:git://github.com/plusminus-software/plusminus-collection.git</connection>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-collection</url>
+        <connection>scm:git:git://github.com/plusminus-software/plusminus-framework.git</connection>
         <developerConnection>scm:git:ssh://github.com:plusminus-software/plusminus-collection.git</developerConnection>
         <tag>HEAD</tag>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-collection/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-collection/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>

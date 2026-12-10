@@ -16,12 +16,12 @@
 
     <name>Plusminus Framework</name>
     <description>Framework based on Spring Boot and Plusminus software</description>
-    <url>https://github.com/plusminus-software/plusminus-framework</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-framework</url>
 
     <scm>
         <connection>scm:git:git://github.com/plusminus-software/plusminus-framework.git</connection>
         <developerConnection>scm:git:ssh://github.com:plusminus-software/plusminus-framework.git</developerConnection>
-        <url>https://github.com/plusminus-software/plusminus-framework/tree/main</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-framework</url>
         <tag>HEAD</tag>
     </scm>
     <issueManagement>

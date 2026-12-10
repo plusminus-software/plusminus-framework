@@ -16,21 +16,21 @@
 
     <name>Plusminus Replacer</name>
     <description>Search and replace filenames, folder names and text file's content at once.</description>
-    <url>https://github.com/plusminus-software/plusminus-replacer</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-replacer</url>
 
     <scm>
-        <connection>scm:git:git://github.com/plusminus-software/plusminus-replacer.git</connection>
+        <connection>scm:git:git://github.com/plusminus-software/plusminus-framework.git</connection>
         <developerConnection>scm:git:ssh://github.com:plusminus-software/plusminus-replacer.git</developerConnection>
-        <url>https://github.com/plusminus-software/plusminus-replacer/tree/main</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-replacer</url>
         <tag>HEAD</tag>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-replacer/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-replacer/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>

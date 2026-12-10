@@ -17,7 +17,7 @@
 
     <name>Plusminus Context</name>
     <description>Implementation of a cross-cutting context.</description>
-    <url>https://github.com/plusminus-software/plusminus-context</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-context</url>
 
     <modules>
         <module>plusminus-context</module>
@@ -27,18 +27,18 @@
     </modules>
 
     <scm>
-        <url>https://github.com/plusminus-software/plusminus-context</url>
-        <connection>scm:git:https://github.com/plusminus-software/plusminus-context.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/plusminus-software/plusminus-context.git</developerConnection>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-context</url>
+        <connection>scm:git:https://github.com/plusminus-software/plusminus-framework.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/plusminus-software/plusminus-framework.git</developerConnection>
         <tag>HEAD</tag>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-context/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-context/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>

@@ -16,20 +16,20 @@
 
     <name>Plusminus Generator</name>
     <description>Model-oriented code generator.</description>
-    <url>https://github.com/plusminus-software/plusminus-generator</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-generator</url>
 
     <scm>
-        <connection>scm:git:git://github.com/plusminus-software/plusminus-generator.git</connection>
+        <connection>scm:git:git://github.com/plusminus-software/plusminus-framework.git</connection>
         <developerConnection>scm:git:ssh://github.com:plusminus-software/plusminus-generator.git</developerConnection>
-        <url>https://github.com/plusminus-software/plusminus-generator/tree/main</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-generator</url>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-generator/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-generator/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>
