@@ -4,7 +4,20 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Aggregator only: modules inherit from software.plusminus:plusminus-parent (separate repo), not from this pom. -->
+    <!--
+        Aggregator only: modules declare software.plusminus:plusminus-parent (separate repo) as their own parent.
+        This pom inherits it too, like the plusminus-*-pom aggregators do. The release workflow deploys with
+        -DdeployAtEnd=true, and maven-deploy-plugin 2.8.2 uploads only when every reactor project has run it
+        in the same plugin realm. Maven keys that realm by the project's plugin repositories, so a parentless
+        aggregator (no Sonatype snapshot repositories) gets its own realm and nothing is ever deployed.
+    -->
+    <parent>
+        <groupId>software.plusminus</groupId>
+        <artifactId>plusminus-parent</artifactId>
+        <version>1.7</version>
+        <relativePath/>
+    </parent>
+
     <groupId>software.plusminus</groupId>
     <artifactId>plusminus-backend</artifactId>
     <version>1.0-SNAPSHOT</version>
@@ -12,6 +25,22 @@
 
     <name>Plusminus Backend</name>
     <description>Aggregator for the Plusminus backend libraries</description>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend</url>
+
+    <scm>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend</url>
+        <connection>scm:git:https://github.com/plusminus-software/plusminus-framework.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/plusminus-software/plusminus-framework.git</developerConnection>
+        <tag>HEAD</tag>
+    </scm>
+    <issueManagement>
+        <system>Github Issues</system>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
+    </issueManagement>
+    <ciManagement>
+        <system>Github Actions</system>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
+    </ciManagement>
 
     <modules>
         <module>plusminus-utils</module>
