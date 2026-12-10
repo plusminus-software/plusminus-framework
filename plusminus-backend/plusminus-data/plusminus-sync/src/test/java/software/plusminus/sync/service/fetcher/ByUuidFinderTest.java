@@ -8,7 +8,8 @@ import software.plusminus.data.repository.DataRepository;
 import software.plusminus.sync.EntityWithUuid;
 import software.plusminus.sync.SyncIntegrationTest;
 
-import java.util.Optional;
+import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 
 import static software.plusminus.check.Checks.check;
@@ -38,14 +39,16 @@ public class ByUuidFinderTest extends SyncIntegrationTest {
     
     @Test
     public void fetchEntityByUuid() {
-        Optional<EntityWithUuid> fetched = byUuidFinder().find(entity);
-        check(fetched).isLike(entity);
+        List<EntityWithUuid> fetched = byUuidFinder().findAll(EntityWithUuid.class,
+                Collections.singletonList(uuid.toString()));
+        check(fetched).hasSize(1);
+        check(fetched.get(0)).isLike(entity);
     }
-    
+
     @Test
     public void fetchMissedUuid() {
-        entity.setUuid(UUID.randomUUID());
-        Optional<EntityWithUuid> fetched = byUuidFinder().find(entity);
+        List<EntityWithUuid> fetched = byUuidFinder().findAll(EntityWithUuid.class,
+                Collections.singletonList(UUID.randomUUID().toString()));
         check(fetched).isEmpty();
     }
 

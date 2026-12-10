@@ -9,7 +9,6 @@ import software.plusminus.audit.context.DeviceContext;
 import software.plusminus.data.service.DataService;
 import software.plusminus.jwt.service.IssuerContext;
 import software.plusminus.sync.service.fetcher.ByUuidFinder;
-import software.plusminus.sync.service.merger.VersionMerger;
 import software.plusminus.tenant.context.TenantContext;
 import software.plusminus.test.IntegrationTest;
 
@@ -28,8 +27,6 @@ public abstract class SyncIntegrationTest extends IntegrationTest {
     private IssuerContext issuerContext;
     @SpyBean
     private ByUuidFinder byUuidFinder;
-    @SpyBean
-    private VersionMerger versionMerger;
 
     /* DataService is @Transactional, so its bean is an AOP proxy around the spy.
        Spring Boot 2.2 can't resolve a mock through the proxy, so it never resets it between tests. */
@@ -61,9 +58,5 @@ public abstract class SyncIntegrationTest extends IntegrationTest {
 
     protected ByUuidFinder byUuidFinder() {
         return byUuidFinder;
-    }
-
-    protected VersionMerger versionMerger() {
-        return versionMerger;
     }
 }
