@@ -17,7 +17,7 @@
 
     <name>Plusminus Browser</name>
     <description>Make Selenium easier to work.</description>
-    <url>https://github.com/plusminus-software/plusminus-browser</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-browser</url>
 
     <modules>
         <module>plusminus-browser</module>
@@ -25,18 +25,18 @@
     </modules>
 
     <scm>
-        <connection>scm:git:git://github.com/plusminus-software/plusminus-browser.git</connection>
+        <connection>scm:git:git://github.com/plusminus-software/plusminus-framework.git</connection>
         <developerConnection>scm:git:ssh://github.com:plusminus-software/plusminus-browser.git</developerConnection>
-        <url>https://github.com/plusminus-software/plusminus-browser/tree/main</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-browser</url>
         <tag>HEAD</tag>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-browser/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-browser/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>

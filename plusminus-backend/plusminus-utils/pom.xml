@@ -16,21 +16,21 @@
 
     <name>Plusminus Utils</name>
     <description>Set of utility classes for all occasions</description>
-    <url>https://github.com/plusminus-software/plusminus-utils</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-utils</url>
 
     <scm>
-        <url>https://github.com/plusminus-software/plusminus-utils</url>
-        <connection>scm:git:https://github.com/plusminus-software/plusminus-utils.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/plusminus-software/plusminus-utils.git</developerConnection>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-utils</url>
+        <connection>scm:git:https://github.com/plusminus-software/plusminus-framework.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/plusminus-software/plusminus-framework.git</developerConnection>
         <tag>HEAD</tag>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-utils/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-utils/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>

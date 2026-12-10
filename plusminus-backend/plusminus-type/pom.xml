@@ -16,20 +16,20 @@
 
     <name>Plusminus Type</name>
     <description>Parser and Abstract syntax tree for Java.</description>
-    <url>https://github.com/plusminus-software/plusminus-type</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-type</url>
 
     <scm>
-        <connection>scm:git:git://github.com/plusminus-software/plusminus-type.git</connection>
+        <connection>scm:git:git://github.com/plusminus-software/plusminus-framework.git</connection>
         <developerConnection>scm:git:ssh://github.com:plusminus-software/plusminus-type.git</developerConnection>
-        <url>https://github.com/plusminus-software/plusminus-type/tree/main</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-type</url>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-type/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-type/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>

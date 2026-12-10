@@ -17,7 +17,7 @@
 
     <name>Plusminus Security</name>
     <description>Security implementation for a java/spring web applications.</description>
-    <url>https://github.com/plusminus-software/plusminus-security</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-security</url>
 
     <modules>
         <module>plusminus-security-core</module>
@@ -31,18 +31,18 @@
     </modules>
 
     <scm>
-        <url>https://github.com/plusminus-software/plusminus-security</url>
-        <connection>scm:git:https://github.com/plusminus-software/plusminus-security.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/plusminus-software/plusminus-security.git</developerConnection>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-security</url>
+        <connection>scm:git:https://github.com/plusminus-software/plusminus-framework.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/plusminus-software/plusminus-framework.git</developerConnection>
         <tag>HEAD</tag>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-security/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-security/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>

@@ -17,7 +17,7 @@
 
     <name>Plusminus File</name>
     <description>Easy work with files in a Java application.</description>
-    <url>https://github.com/plusminus-software/plusminus-file</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-file</url>
 
     <modules>
         <module>plusminus-file</module>
@@ -25,18 +25,18 @@
     </modules>
 
     <scm>
-        <url>https://github.com/plusminus-software/plusminus-file</url>
-        <connection>scm:git:https://github.com/plusminus-software/plusminus-file.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/plusminus-software/plusminus-file.git</developerConnection>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-file</url>
+        <connection>scm:git:https://github.com/plusminus-software/plusminus-framework.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/plusminus-software/plusminus-framework.git</developerConnection>
         <tag>HEAD</tag>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-file/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-file/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>

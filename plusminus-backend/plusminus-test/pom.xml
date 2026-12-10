@@ -16,21 +16,21 @@
 
     <name>Plusminus Test</name>
     <description>Set of test dependencies.</description>
-    <url>https://github.com/plusminus-software/plusminus-test</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-test</url>
 
     <scm>
-        <connection>scm:git:git://github.com/plusminus-software/plusminus-test.git</connection>
+        <connection>scm:git:git://github.com/plusminus-software/plusminus-framework.git</connection>
         <developerConnection>scm:git:ssh://github.com:plusminus-software/plusminus-test.git</developerConnection>
-        <url>https://github.com/plusminus-software/plusminus-test/tree/main</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-test</url>
         <tag>HEAD</tag>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-test/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-test/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>

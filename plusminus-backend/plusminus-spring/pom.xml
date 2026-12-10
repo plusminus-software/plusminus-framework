@@ -16,21 +16,21 @@
 
     <name>Plusminus Spring</name>
     <description>Set of Spring-replated extentions</description>
-    <url>https://github.com/plusminus-software/plusminus-spring</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-spring</url>
 
     <scm>
-        <connection>scm:git:git://github.com/plusminus-software/plusminus-spring.git</connection>
+        <connection>scm:git:git://github.com/plusminus-software/plusminus-framework.git</connection>
         <developerConnection>scm:git:ssh://github.com:plusminus-software/plusminus-spring.git</developerConnection>
-        <url>https://github.com/plusminus-software/plusminus-spring/tree/main</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-spring</url>
         <tag>HEAD</tag>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-spring/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-spring/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>

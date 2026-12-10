@@ -16,21 +16,21 @@
 
     <name>Plusminus Check</name>
     <description>Rich test assertions for Java</description>
-    <url>https://github.com/plusminus-software/plusminus-check</url>
+    <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-check</url>
 
     <scm>
-        <url>https://github.com/plusminus-software/plusminus-check</url>
-        <connection>scm:git:https://github.com/plusminus-software/plusminus-check.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/plusminus-software/plusminus-check.git</developerConnection>
+        <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend/plusminus-check</url>
+        <connection>scm:git:https://github.com/plusminus-software/plusminus-framework.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/plusminus-software/plusminus-framework.git</developerConnection>
         <tag>HEAD</tag>
     </scm>
     <issueManagement>
         <system>Github Issues</system>
-        <url>https://github.com/plusminus-software/plusminus-check/issues</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/issues</url>
     </issueManagement>
     <ciManagement>
         <system>Github Actions</system>
-        <url>https://github.com/plusminus-software/plusminus-check/actions</url>
+        <url>https://github.com/plusminus-software/plusminus-framework/actions</url>
     </ciManagement>
     <licenses>
         <license>
