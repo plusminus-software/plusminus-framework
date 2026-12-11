@@ -13,6 +13,11 @@ on:
       - 'LICENSE'
   workflow_dispatch:
 
+# Deploys of the same snapshots must not overlap: queue the next run instead of running both.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     uses: plusminus-software/plusminus-workflows/.github/workflows/maven-central-release.yml@main
