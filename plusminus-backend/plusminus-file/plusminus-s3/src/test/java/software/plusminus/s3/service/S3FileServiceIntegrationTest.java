@@ -2,6 +2,7 @@ package software.plusminus.s3.service;
 
 import org.junit.After;
 import org.junit.AfterClass;
+import org.junit.Assume;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -13,6 +14,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringRunner;
+import org.testcontainers.DockerClientFactory;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
@@ -68,6 +70,10 @@ public class S3FileServiceIntegrationTest {
 
     @BeforeClass
     public static void beforeClass() {
+        // Skip (not fail) on a machine without Docker. CI always has Docker, so there a missing
+        // Docker stays a failure instead of silently skipping the test.
+        Assume.assumeTrue("Docker is not available",
+                System.getenv("CI") != null || DockerClientFactory.instance().isDockerAvailable());
         S3_MOCK.start();
     }
 
