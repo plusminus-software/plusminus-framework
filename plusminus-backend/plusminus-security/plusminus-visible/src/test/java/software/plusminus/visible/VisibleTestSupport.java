@@ -14,7 +14,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/** A mapper wired the way the autoconfiguration wires it, and a caller the test can swap out. */
 public abstract class VisibleTestSupport {
 
     private Security security;
@@ -23,7 +22,6 @@ public abstract class VisibleTestSupport {
     @Before
     public void setUpMapper() {
         security = null;
-        // Not Context.of(supplier): that memoizes in a ThreadLocal, so the role would never change.
         Context<Security> context = () -> security;
         SimpleModule module = new SimpleModule("plusminus-visible");
         module.setSerializerModifier(new VisibleSerializerModifier(new VisibleService(context)));
