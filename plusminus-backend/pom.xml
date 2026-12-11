@@ -4,13 +4,6 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!--
-        Aggregator only: modules declare software.plusminus:plusminus-parent (separate repo) as their own parent.
-        This pom inherits it too, like the plusminus-*-pom aggregators do. The release workflow deploys with
-        -DdeployAtEnd=true, and maven-deploy-plugin 2.8.2 uploads only when every reactor project has run it
-        in the same plugin realm. Maven keys that realm by the project's plugin repositories, so a parentless
-        aggregator (no Sonatype snapshot repositories) gets its own realm and nothing is ever deployed.
-    -->
     <parent>
         <groupId>software.plusminus</groupId>
         <artifactId>plusminus-parent</artifactId>
