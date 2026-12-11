@@ -18,6 +18,11 @@
 
     <name>Plusminus Backend</name>
     <description>Aggregator for the Plusminus backend libraries</description>
+
+    <properties>
+        <!-- Only the modules are published; this aggregator pom is not an artifact of its own. -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+    </properties>
     <url>https://github.com/plusminus-software/plusminus-framework/tree/main/plusminus-backend</url>
 
     <scm>
