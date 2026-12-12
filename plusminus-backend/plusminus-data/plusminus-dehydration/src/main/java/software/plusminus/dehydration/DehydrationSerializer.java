@@ -1,10 +1,13 @@
 package software.plusminus.dehydration;
 
 import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.databind.BeanProperty;
+import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.jsontype.TypeSerializer;
 import com.fasterxml.jackson.databind.ser.BeanSerializer;
+import com.fasterxml.jackson.databind.ser.ContextualSerializer;
 import org.springframework.lang.Nullable;
 import org.springframework.util.StringUtils;
 import software.plusminus.json.annotation.Uuid;
@@ -20,14 +23,30 @@ import java.lang.reflect.Method;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-public class DehydrationSerializer extends JsonSerializer<Object> {
+public class DehydrationSerializer extends JsonSerializer<Object> implements ContextualSerializer {
 
     private DehydrationContext context;
-    private BeanSerializer defaultSerializer;
+    private JsonSerializer<Object> defaultSerializer;
 
     public DehydrationSerializer(DehydrationContext context, BeanSerializer serializer) {
+        this(context, (JsonSerializer<?>) serializer);
+    }
+
+    @SuppressWarnings("unchecked")
+    private DehydrationSerializer(DehydrationContext context, JsonSerializer<?> serializer) {
         this.context = context;
-        defaultSerializer = serializer;
+        defaultSerializer = (JsonSerializer<Object>) serializer;
+    }
+
+    /**
+     * Lets the wrapped serializer see the property it serializes, so what the property asks for, such as
+     * {@code @JsonIgnoreProperties}, still applies.
+     */
+    @Override
+    public JsonSerializer<?> createContextual(SerializerProvider provider,
+                                              BeanProperty property) throws JsonMappingException {
+        return new DehydrationSerializer(context,
+                ((ContextualSerializer) defaultSerializer).createContextual(provider, property));
     }
 
     @Override
