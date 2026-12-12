@@ -16,7 +16,7 @@ on:
   # changed modules: a monthly full deploy keeps every 1.0-SNAPSHOT resolvable.
   # Any non-push trigger deploys every module.
   schedule:
-    - cron: '0 3 1 * *'
+    - cron: '20 3 1 * *'
 
 # Deploys of the same snapshots must not overlap: queue the next run instead of running both.
 concurrency:
