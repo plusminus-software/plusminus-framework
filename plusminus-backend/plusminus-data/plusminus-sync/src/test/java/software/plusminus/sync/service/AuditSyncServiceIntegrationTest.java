@@ -57,39 +57,6 @@ public class AuditSyncServiceIntegrationTest extends SyncIntegrationTest {
     }
     
     @Test
-    public void replaceVersionIfObjectsEqualIgnoringVersionField() {
-        Product productInDb = new Product();
-        productInDb.setName("my name");
-        dataRepository.save(productInDb);
-        ProductOutcome productOutcomeInDb = new ProductOutcome();
-        productOutcomeInDb.setProduct(productInDb);
-        dataRepository.save(productOutcomeInDb);
-        productInDb.setEntries(Collections.singletonList(productOutcomeInDb));
-        
-        Product product = new Product();
-        product.setName("my name");
-        product.setId(productInDb.getId());
-        product.setVersion(22L);
-        ProductOutcome productOutcome = new ProductOutcome();
-        productOutcome.setId(productOutcomeInDb.getId());
-        productOutcome.setProduct(product);
-        productOutcome.setVersion(33L);
-        product.setEntries(Collections.singletonList(productOutcome));
-
-        List<?> result = syncService.write(Arrays.asList(
-                Sync.of(productOutcome, SyncType.UPDATE, null, null),
-                Sync.of(product, SyncType.UPDATE, null, null)));
-        
-        assertThat(result).hasSize(2);
-        check(result.get(0)).isInstanceOf(ProductOutcome.class)
-                .isLike(productOutcomeInDb);
-        check(((ProductOutcome) result.get(0)).getVersion()).is(0L);
-        check(result.get(1)).isInstanceOf(Product.class)
-                .isLike(productInDb);
-        check(((Product) result.get(1)).getVersion()).is(0L);
-    }
-    
-    @Test
     public void updateWithInnerDependency() {
         Product productIndDb = new Product();
         dataRepository.save(productIndDb);

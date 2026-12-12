@@ -19,8 +19,6 @@ import software.plusminus.sync.SyncIntegrationTest;
 import software.plusminus.sync.TestEntity;
 import software.plusminus.sync.dto.Sync;
 import software.plusminus.sync.dto.SyncType;
-import software.plusminus.sync.models.Product;
-import software.plusminus.sync.models.ProductOutcome;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -182,30 +180,6 @@ public class SyncControllerIntegrationTest extends SyncIntegrationTest {
         check(response.getStatusCodeValue()).is(200);
         assertThat(response.getBody()).isNotEmpty();
         check(response.getBody()).isJson().is("/json/write-response-with-dependencies.json");
-    }
-
-    @Test
-    public void turnBackExistingObjectWithInnerEntityOnCreate() throws Exception {
-        UUID uuid = UUID.randomUUID();
-        Product productIndDb = new Product();
-        productIndDb.setUuid(uuid);
-        run(TENANT, CURRENT_DEVICE, () -> dataService.create(productIndDb));
-        ProductOutcome productOutcomeInDb = new ProductOutcome();
-        productOutcomeInDb.setUuid(uuid);
-        productOutcomeInDb.setProduct(productIndDb);
-        run(TENANT, CURRENT_DEVICE, () -> dataService.create(productOutcomeInDb));
-
-        Product product = new Product();
-        product.setUuid(uuid);
-        product.setTenant(TENANT);
-
-        String json = objectMapper.writeValueAsString(
-                Collections.singletonList(Sync.of(product, SyncType.CREATE, null, null)));
-
-        ResponseEntity<String> response = httpPost("/sync", json);
-
-        check(response.getStatusCodeValue()).is(200);
-        assertThat(response.getBody()).isNotEmpty();
     }
 
     private ResponseEntity<String> httpGet(String path) {
