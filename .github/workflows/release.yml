@@ -23,4 +23,5 @@ jobs:
     uses: plusminus-software/plusminus-workflows/.github/workflows/maven-central-release.yml@main
     with:
       java-version: '8'
+      project-dir: plusminus-backend
     secrets: inherit
