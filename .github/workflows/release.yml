@@ -12,6 +12,11 @@ on:
       - '.gitignore'
       - 'LICENSE'
   workflow_dispatch:
+  # Central Portal deletes snapshots after 90 days, and a push deploys only the
+  # changed modules: a monthly full deploy keeps every 1.0-SNAPSHOT resolvable.
+  # Any non-push trigger deploys every module.
+  schedule:
+    - cron: '17 3 1 * *'
 
 # Deploys of the same snapshots must not overlap: queue the next run instead of running both.
 concurrency:
