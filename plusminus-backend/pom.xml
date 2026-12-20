@@ -53,7 +53,6 @@
         <module>plusminus-collection</module>
         <module>plusminus-job</module>
         <module>plusminus-generator</module>
-        <module>plusminus-replacer</module>
         <module>plusminus-admin</module>
         <module>plusminus-data</module>
         <module>plusminus-framework</module>
